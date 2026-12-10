@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume · Harsh Singh Chauhan</title>
+<meta name="description" content="Resume of Harsh Singh Chauhan, software engineer, Java and .NET.">
+<meta name="theme-color" content="#0b1322">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article class="doc cv">
+<a class="back" href="index.html">← Portfolio</a>
+
+<div class="cv-head">
+  <div>
+    <h1>Harsh Singh Chauhan</h1>
+    <p class="role">Software Engineer · Java and .NET</p>
+  </div>
+  <ul class="cv-contact">
+    <li>Gurgaon, India</li>
+    <li><a href="mailto:harshchauhan.go@gmail.com">harshchauhan.go@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/harshschauhan/">linkedin.com/in/harshschauhan</a></li>
+    <li><a href="https://github.com/hchauhandev">github.com/hchauhandev</a></li>
+  </ul>
+</div>
+<div class="btns"><button class="btn primary" type="button" onclick="window.print()">Print or save as PDF</button></div>
+
+<h2>Summary</h2>
+<p>Software engineer with about four years of experience across quality assurance, backend and full-stack development. Core stack: <b>Java</b>, <b>Spring Boot</b>, <b>Hibernate</b> and <b>PostgreSQL</b> (three years); full-stack <b>.NET</b> (ASP.NET Core, Blazor Server, Azure SQL) since July 2026. I work across the SDLC: requirements analysis, solution design, incremental implementation, verification and technical documentation.</p>
+
+<h2>Experience</h2>
+<div class="cv-job"><b>Software Engineer · 909 Technologies</b><span>Jul 2023 - Present · Gurgaon</span></div>
+<p class="sub">Facilities planning platform for a public college system (.NET 10, Blazor Server, Azure SQL)</p>
+<ul class="pts">
+  <li>Owned a <b>sustainability reporting module</b> from a ten-sheet requirements workbook to a working prototype in two weeks: 8 report pages, 55 input questions, 43 calculated fields, a five-status review workflow and 83 unit tests. Managed the work and built most of it, with one colleague assisting.</li>
+  <li>Reduced <b>median load time</b> on five screens by <b>53%</b> (15.9 s → 7.5 s; p95 24.1 s → 8.3 s) and failed loads from 16 to 0, using six new stored procedures verified row for row against the originals across 135,032 rows.</li>
+  <li>Designed a <b>performance testing platform</b> (Playwright, OpenTelemetry, Grafana) that measures time to interactive in a real browser and correlates each run with distributed traces down to the SQL; 1,533 runs timed over 51 sessions.</li>
+  <li>Built an <b>agentic UI modernisation workflow</b> (Claude Code plugin) in which an independent test agent gates every commit: 62 slices delivered, 33 defects caught before commit.</li>
+  <li>Wrote a 53-page <b>product knowledge base</b> derived from the codebase: C4 architecture, data model, interface specifications, runbooks and decision records.</li>
+</ul>
+<p class="sub">University curriculum and clinical placement platforms (Java, Spring Boot, PostgreSQL)</p>
+<ul class="pts">
+  <li>Built a <b>config-driven integration pipeline</b> that pulls records from a client's API, maps fields with rules stored in the database, validates and loads them, so a mapping change is a data change and not a deploy.</li>
+  <li>Built scheduled report delivery to client servers over SFTP and a validation gate that stops bad data before publishing.</li>
+  <li>Added server-side pagination and load-on-demand tabs to a screen that loaded every record at once.</li>
+</ul>
+
+<div class="cv-job"><b>Quality Assurance Engineer · Unicommerce eSolutions</b><span>Jan 2023 - Jun 2023 · Gurgaon</span></div>
+<ul class="pts">
+  <li>Tested APIs and integrations across 50+ services with Postman, SOAP and Selenium.</li>
+  <li>Automated API checks and test data in Python, and wrote regression suites in JUnit.</li>
+</ul>
+
+<h2>Skills</h2>
+<dl class="cv-skills">
+  <dt>Backend</dt><dd>Java, Spring Boot, Hibernate, C#, .NET 10, ASP.NET Core, EF Core, Python, FastAPI</dd>
+  <dt>Data</dt><dd>PostgreSQL, SQL Server, Azure SQL, stored procedures, Redis</dd>
+  <dt>Frontend</dt><dd>Blazor Server, Razor Pages, React, TypeScript</dd>
+  <dt>Quality</dt><dd>OpenTelemetry, Grafana, Playwright, NUnit, JUnit, Selenium, Postman</dd>
+  <dt>Tooling</dt><dd>Azure, AWS, Docker, Claude Code plugins and agent workflows</dd>
+</dl>
+
+<h2>Education</h2>
+<div class="cv-job"><b>B.Tech · National Institute of Technology Uttarakhand</b><span>2023 · CGPA 8.2</span></div>
+<ul class="pts">
+  <li>Winner, All India Hackathon 2023. 800+ DSA problems solved across LeetCode, Codeforces and CodeChef.</li>
+</ul>
+</article>
+</body>
+</html>

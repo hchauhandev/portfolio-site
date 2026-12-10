@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Query optimisation: median load time down 53% on five screens · Harsh Singh Chauhan</title>
+<meta name="description" content="Case study: a 0.35 s server response against an 18 s time to interactive, root cause analysis with rejected hypotheses, and thirteen incremental fixes that altered no existing database object.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Query optimisation: median load time down 53% on five screens · Harsh Singh Chauhan">
+<meta property="og:description" content="A 0.35 s server response against an 18 s time to interactive, root cause analysis with rejected hypotheses, and thirteen incremental fixes that altered no existing database object.">
+<meta name="theme-color" content="#0b1322">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article class="doc">
+<a class="back" href="index.html#work">← Harsh Singh Chauhan</a>
+<span class="eyebrow">Case study · Performance</span>
+<h1>Query optimisation: median load time down 53% on five screens</h1>
+<p class="lead">Five space inventory screens in a facilities planning platform for a public college system took 10 to 25 seconds to become usable. I identified four root causes and resolved them without altering any existing database object.</p>
+
+<div class="meta four">
+  <div><span>My role</span>Root cause analysis, fix design and verification</div>
+  <div><span>When</span>Aug to Nov 2026</div>
+  <div><span>Stack</span>.NET 10, Blazor Server, Azure SQL</div>
+  <div><span>Reading time</span>7 minutes</div>
+</div>
+
+<div class="card brief">
+  <div class="sub-label">Executive summary</div>
+  <dl class="rows">
+    <dt>Problem</dt><dd>Screens took 10 to 25 seconds to become usable while monitoring saw a 0.35 second response.</dd>
+    <dt>Approach</dt><dd>Measure <b class="kw">time to interactive</b> in a real browser, test one hypothesis at a time, then resolve four <b class="kw">root causes</b> in thirteen incremental steps.</dd>
+    <dt>Outcome</dt><dd>On the hosted test environment, median (p50) load time fell <span class="num">15.9 s → 7.5 s</span> (53%), p95 <span class="num">24.1 s → 8.3 s</span>, and failed loads went from <span class="num">16 to 0</span>. Old and new procedures returned identical output across 135,032 rows.</dd>
+    <dt>My role</dt><dd>I defined what to measure, set the safety constraints and verified every step.</dd>
+  </dl>
+</div>
+<ul class="toc">
+  <li><a href="#problem">Problem</a></li><li><a href="#investigation">Analysis</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#design">Architecture</a></li><li><a href="#build">Implementation</a></li><li><a href="#results">Outcomes</a></li><li><a href="#wrong">Retrospective</a></li><li><a href="#docs">Documentation</a></li>
+</ul>
+
+<section id="problem">
+  <div class="sh"><span class="no">1 · Problem statement</span><h2>Healthy server metrics, slow time to interactive</h2></div>
+  <p>College districts record their campuses, buildings, rooms and land in the space inventory screens, and the state office checks the result. The figures feed funding decisions, so they must not change by accident. Users kept reporting slowness, and I was asked to find the cause, less than a month into .NET.</p>
+  <ul class="pains">
+    <li><b>No signal in monitoring</b>The page answered in 0.35 seconds. It arrives almost empty and fills in later.</li>
+    <li><b>Slow time to interactive</b>Grids took 10 to 18 seconds to render.</li>
+    <li><b>Query timeout on one tab</b>Campus details ran past the 30 second query limit.</li>
+    <li><b>Shared database objects outside source control</b>The slow procedures also fed reports, and only 1 of 44 had its source in our repository.</li>
+  </ul>
+</section>
+
+<section id="investigation">
+  <div class="sh"><span class="no">2 · Root cause analysis</span><h2>Four root causes, most early hypotheses rejected</h2></div>
+  <p>I measured before changing code. Four root causes remained: statewide computation to render one district, validated years recalculated instead of read from their snapshot, requests issued sequentially, and one option list fetched once per row (an N+1 call pattern).</p>
+  <ul class="pts">
+    <li><b>CPU time against elapsed time.</b> One call used about 0.3 seconds of CPU time and took up to 3.3 seconds on the small tier of the older (legacy) database. The query was queued, not slow.</li>
+    <li><b>The timeout.</b> For a validated year, one procedure recalculated every campus in the state before filtering to one district: 38.4 seconds. About half its runs had been cancelled daily for four weeks before anyone reported it.</li>
+  </ul>
+  <h3 class="h">Hypotheses tested</h3>
+  <div class="card tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Hypothesis</th><th>Test</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>The .NET 10 upgrade caused it.</td><td>Same checks on a second site I believed ran the older version.</td><td><span class="verdict part">Inconclusive</span> Both sites ran .NET 10. I learned that a day later.</td></tr>
+        <tr><td>One keyword in a shared view gets the summary panel to about 3 seconds.</td><td>Applied it manually on the development database.</td><td><span class="verdict no">Rejected</span> The procedure still took 6 to 7 seconds. A forced recompile was 54% of its time.</td></tr>
+        <tr><td>Filtering an inner query to one district speeds up the campus list.</td><td>Added the filter, compared output for three districts.</td><td><span class="verdict no">Rejected</span> Identical rows, no speed-up. The time was queue wait.</td></tr>
+        <tr><td>The 46 per-row lookup calls slow this grid.</td><td>A/B run on my machine, 3 runs each.</td><td><span class="verdict part">Partially confirmed</span> No gain there. On the hosted environment the same calls left 11 of 20 runs of another screen unfinished.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="sh"><span class="no">3 · Design decisions and trade-offs</span><h2>Safety constraints defined before any fix</h2></div>
+  <div class="card dec"><h3>Add a parallel procedure, never alter the original</h3><p class="why">The view behind the first slow procedure was referenced by 9 other database objects, including a report. A parallel procedure removes the regression risk for those callers.</p><p class="alt rej">Editing the shared procedure or view. Outside callers could not be ruled out.</p></div>
+  <div class="card dec"><h3>Verify output equivalence first</h3><p class="why">Each new procedure was compared with its original for every district and every mode before any screen called it.</p><p class="alt">Saving was not tested end to end, to avoid changing shared test data.</p></div>
+  <div class="card dec"><h3>Fall back to the original if the new procedure is missing</h3><p class="why">The code can ship before the database scripts, and rollback is deleting six procedures.</p><p class="alt">A hosted site without the scripts just stayed slower, with no error to flag it.</p></div>
+  <div class="card dec"><h3>One step, one commit, one measurement</h3><p class="why">A regression can be traced to one step and reverted alone, and I can say which fix bought what.</p><p class="alt rej">One large change, which could only be judged all together.</p></div>
+</section>
+
+<section id="design">
+  <div class="sh"><span class="no">4 · Solution architecture</span><h2>Single-district computation and parallel requests</h2></div>
+  <p>Before, a screen drew nothing until a chain of calls finished, and the database computed every district to show one.</p>
+  <figure class="card fig">
+    <svg viewBox="0 0 700 276" role="img" aria-label="Before and after of how one screen loads: calls in sequence into a procedure that computes every district, then calls in parallel into a single-district procedure that falls back to the original.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+      <rect class="grp" x="12" y="14" width="676" height="112" rx="10"/>
+      <text class="gl" x="26" y="33">Before</text>
+      <rect class="grp" x="12" y="150" width="676" height="112" rx="10"/>
+      <text class="gl" x="26" y="169">After</text>
+      <path class="edge" d="M225 78H248" marker-end="url(#ar)"/>
+      <path class="edge" d="M450 78H473" marker-end="url(#ar)"/>
+      <path class="edge" d="M225 214H248" marker-end="url(#ar)"/>
+      <path class="edge" d="M450 214H473" marker-end="url(#ar)"/>
+      <path class="edge dash" d="M575 180V114" marker-end="url(#ar)"/>
+      <text class="el" x="585" y="142">if missing</text>
+      <g class="node"><rect x="25" y="44" width="200" height="68" rx="8"/><text x="41" y="73">Screen opens</text><text class="s" x="41" y="93">nothing drawn until the end</text></g>
+      <g class="node"><rect x="250" y="44" width="200" height="68" rx="8"/><text x="266" y="73">Calls run in sequence</text><text class="s" x="266" y="93">plus one lookup call per row</text></g>
+      <g class="node"><rect x="475" y="44" width="200" height="68" rx="8"/><text x="491" y="73">Original procedure</text><text class="s" x="491" y="93">computes every district</text></g>
+      <g class="node"><rect x="25" y="180" width="200" height="68" rx="8"/><text x="41" y="209">Screen opens</text><text class="s" x="41" y="229">header and loading row first</text></g>
+      <g class="node"><rect x="250" y="180" width="200" height="68" rx="8"/><text x="266" y="209">Calls run in parallel</text><text class="s" x="266" y="229">option lists fetched once</text></g>
+      <g class="node hl"><rect x="475" y="180" width="200" height="68" rx="8"/><text x="491" y="209">Single-district procedure</text><text class="s" x="491" y="229">one district only</text></g>
+    </svg>
+    <figcaption>How one screen loads. The dashed arrow is the fallback to the unchanged original.</figcaption>
+  </figure>
+  <p style="margin-top:18px">Six single-district procedures replaced the statewide calls on these screens. Each option list is fetched once per tab: 46 calls became 1.</p>
+</section>
+
+<section id="build">
+  <div class="sh"><span class="no">5 · Implementation</span><h2>Thirteen increments on a dedicated branch</h2></div>
+  <div class="card">
+    <ol class="flow">
+      <li><span class="when">27 Aug to 10 Sep</span><b>Initial analysis</b>Three small commits. Idle time before a dialog fell from 10.1 to about 0.4 seconds. Load time did not change.</li>
+      <li><span class="when">22 to 23 Sep</span><b>First single-district procedure</b>After the one-keyword attempt, a single-district version of the summary procedure: 6.2 to 0.74 seconds on average for in-progress districts, identical output.</li>
+      <li><span class="when">16 to 21 Oct</span><b>Baseline and plan</b>A clean baseline of 60 runs per screen, and a 12-step plan with a rollback line per step.</li>
+      <li><span class="when">21 to 26 Oct</span><b>The fixes</b>Nine commits on 22 October for steps 1 to 9, then steps 12 and 13. Steps 10 and 11 were documents.</li>
+      <li><span class="when">24 Oct to 11 Nov</span><b>Hosted runs and merge</b>I measured both builds on the hosted test environment. Others merged the code to the main development branch.</li>
+    </ol>
+  </div>
+  <p class="aside"><b>Roles and responsibilities.</b> I chose what to test, set the constraints, verified each change in the browser and decided what was committed. The senior engineer deployed the builds and reviewed my report.</p>
+</section>
+
+<section id="results">
+  <div class="sh"><span class="no">6 · Outcomes and metrics</span><h2>Median load time down 53%, failed loads eliminated</h2></div>
+  <p>Median (p50) load time per screen on the hosted test environment, same district and same script.</p>
+  <div class="card bars">
+    <div class="row"><div class="lbl">Summary page <span>16.2 → 6.3 s</span></div><i style="width:64.5%"></i><i class="after" style="width:25.1%"></i></div>
+    <div class="row"><div class="lbl">Buildings grid <span>10.8 → 7.7 s</span></div><i style="width:43%"></i><i class="after" style="width:30.7%"></i></div>
+    <div class="row"><div class="lbl">Campus details <span>25.1 → 8.6 s</span></div><i style="width:100%"></i><i class="after" style="width:34.3%"></i></div>
+    <div class="row"><div class="lbl">Land and locations <span>10.0 → 7.9 s</span></div><i style="width:39.8%"></i><i class="after" style="width:31.5%"></i></div>
+    <div class="row"><div class="lbl">Submission review <span>17.1 → 6.8 s</span></div><i style="width:68.1%"></i><i class="after" style="width:27.1%"></i></div>
+    <p class="legend">Grey is before, amber is after.</p>
+  </div>
+  <ul class="pts" style="margin-top:22px">
+    <li>The tab that timed out went from <span class="num">55.5 s to 9.1 s</span> at p95.</li>
+    <li>Database time per request on the five rewritten paths fell from <span class="num">5.8 to 13.8 s</span> to <span class="num">0.7 to 1.3 s</span>.</li>
+    <li>Per fix: on a private instance, the summary procedure alone took the summary page from <span class="num">14.3 to 8.3 s</span>.</li>
+    <li>Residual: about 4 to 5 seconds per load of page response, script loading and connection set-up. This work did not touch it.</li>
+  </ul>
+  <div class="limits"><b>Scope and limitations.</b> One district, on the slowest path. Districts still entering data gained less. Failed runs sit outside the times, which flatters "before". The hosted "after" build lacked step 13. All of it is a test database on the smallest tier with one simulated user. The new procedures exist only there. The production rollout was still pending when I wrote this.</div>
+</section>
+
+<section id="wrong">
+  <div class="sh"><span class="no">7 · Retrospective</span><h2>A withdrawn measurement and an untested estimate</h2></div>
+  <ul class="pts">
+    <li><b>I shared an estimate before testing the fix.</b> My September brief promised about 3 seconds from one keyword. I now write "one cause found, fix untested".</li>
+    <li><b>I reported 1.5 seconds for a screen that took 10.3.</b> The script had timed a "Loading" row. I withdrew the number and fixed the script. The re-run exposed a second slow query.</li>
+    <li><b>My client report used soft words.</b> I wrote "slow day" for p95. The senior engineer's line-by-line review: keep technical terms, define them once, open with the result.</li>
+  </ul>
+  <h3 class="h">Process improvements</h3>
+  <ul class="pts">
+    <li>Compare processor time with elapsed time before rewriting a query. A correct but useless rewrite cost me a day.</li>
+    <li>Run A/B tests where the cost can show. On one machine, web calls are nearly free.</li>
+  </ul>
+</section>
+
+<section id="docs">
+  <div class="sh"><span class="no">8 · Documentation</span><h2>Documents produced and their audience</h2></div>
+  <div class="card">
+    <ul class="doclist">
+      <li><b>Plan with production runbook</b><span class="len">13 steps</span><span class="for">For whoever runs the production release: ship the code, run six scripts, repeat the row comparison, keep the drop lines as rollback.</span></li>
+      <li><b>Results report</b><span class="len">13 pages</span><span class="for">For my seniors, in plain language. The client version was reworked after the senior engineer's review.</span></li>
+      <li><b>Decision record, incident review, story page</b><span class="len">3 wiki pages, draft</span><span class="for">For future maintainers: why "add, do not change", why campus details timed out, and the story in about 1,500 words.</span></li>
+    </ul>
+  </div>
+</section>
+
+<p class="foot next-read"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="perf-platform.html">Next: how these numbers were measured →</a><span id="self-perf"></span></p>
+</article>
+<script src="perf.js"></script>
+</body>
+</html>

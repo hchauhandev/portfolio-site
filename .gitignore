@@ -1,0 +1,12 @@
+# Local Claude Code settings (the launch config and preview server are tracked)
+.claude/settings.local.json
+
+# Working copy of the GitHub profile README; it is tracked in its own repository
+github-profile/
+
+# OS and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance testing platform with end-to-end tracing · Harsh Singh Chauhan</title>
+<meta name="description" content="Case study: defining what to measure on a Blazor Server product, and a reusable performance testing platform built on Playwright and OpenTelemetry.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Performance testing platform with end-to-end tracing · Harsh Singh Chauhan">
+<meta property="og:description" content="Browser-level timing correlated with distributed traces: the tool evaluation, the design decisions and the measurement pitfalls.">
+<meta name="theme-color" content="#0b1322">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article class="doc">
+<a class="back" href="index.html#work">← Harsh Singh Chauhan</a>
+<span class="eyebrow">Case study · Observability</span>
+<h1>Performance testing platform: browser-level timing with end-to-end tracing</h1>
+<p class="lead">I was asked to performance test one product in a way other .NET applications could reuse. I had no prior performance testing experience, so I mapped where latency accumulates across the application layers before selecting tooling, then built the platform.</p>
+
+<div class="meta four">
+  <div><span>My role</span>Method, design decisions, build direction</div>
+  <div><span>When</span>Aug to Nov 2026</div>
+  <div><span>Stack</span>Playwright, OpenTelemetry, Grafana</div>
+  <div><span>Reading time</span>7 minutes</div>
+</div>
+
+<div class="card brief">
+  <div class="sub-label">Executive summary</div>
+  <dl class="rows">
+    <dt>Problem</dt><dd>A facilities planning platform for a public college system had slow screens and no baseline measurements.</dd>
+    <dt>Approach</dt><dd>Map the application layers against tool coverage, then time <b class="kw">real-browser</b> runs and correlate each with <b class="kw">distributed traces</b> down to the database.</dd>
+    <dt>Outcome</dt><dd>Operational for the pilot product: <span class="num">10</span> screens benchmarked before any code change and <span class="num">1,533</span> runs timed over 51 sessions. The first version was built and demonstrated in one day. No second application has adopted it yet.</dd>
+    <dt>My role</dt><dd>I defined the method, made the design decisions, directed the build and reviewed every change.</dd>
+  </dl>
+</div>
+<ul class="toc">
+  <li><a href="#problem">Problem</a></li><li><a href="#investigation">Analysis</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#design">Architecture</a></li><li><a href="#build">Implementation</a></li><li><a href="#results">Outcomes</a></li><li><a href="#wrong">Retrospective</a></li><li><a href="#docs">Documentation</a></li>
+</ul>
+
+<section id="problem">
+  <div class="sh"><span class="no">1 · Problem statement</span><h2>Reported slowness with no baseline</h2></div>
+  <p>The product's space inventory screens were slow. The method had to suit other .NET applications too, so the product was the pilot, not the point.</p>
+  <ul class="pains">
+    <li><b>No baseline</b>Nobody could say which part was slow, or whether a fix helped.</li>
+    <li><b>No prior experience</b>I came from Java and had never done performance testing.</li>
+    <li><b>No cloud portal access</b>My account could see no subscription, so server-side monitoring was out.</li>
+    <li><b>Shell-first rendering</b>Blazor Server sends a shell, then pushes the data over a live connection.</li>
+  </ul>
+</section>
+
+<section id="investigation">
+  <div class="sh"><span class="no">2 · Technical discovery</span><h2>Application layers first, tooling second</h2></div>
+  <p>My first reading gave me long explanations of performance testing. None helped me choose. So I reset: map the architecture, ask what fails in each layer and which tool can observe it, then select.</p>
+  <ul class="pts">
+    <li><b>The layer map.</b> Four layers that fit any .NET web application: screen, services, database, machine.</li>
+    <li><b>The tool comparison.</b> k6, JMeter, NBomber and Locust are all traffic generators: they time HTTP replies. None opens a browser by default.</li>
+  </ul>
+  <div class="card bars" style="margin-top:18px">
+    <div class="row"><div class="lbl">Server response time <span>0.35 s</span></div><i class="after" style="width:1.9%"></i></div>
+    <div class="row"><div class="lbl">Time to interactive <span>about 18 s</span></div><i style="width:100%"></i></div>
+  </div>
+  <p style="margin-top:18px">An HTTP load tool measures only the first figure, so it would have reported the slowest screen as fast.</p>
+  <h3 class="h">Hypotheses tested</h3>
+  <div class="card tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Hypothesis</th><th>Test</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>The cloud provider's monitoring would supply the server-side numbers.</td><td>I checked the portal. My account saw no subscription, so I switched to OpenTelemetry.</td><td><span class="verdict no">Rejected</span></td></tr>
+        <tr><td>One change cut a screen from about 13 s to 1.5 s.</td><td>The clock had stopped on a "Loading" placeholder row. Same build, corrected rule: 10.3 s.</td><td><span class="verdict no">Rejected</span></td></tr>
+        <tr><td>Runs that failed for the automated runner indicated a fault in my test.</td><td>Traces showed 120 rows each opening a new connection. Some gave up after about 21 s.</td><td><span class="verdict no">Rejected</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="sh"><span class="no">3 · Design decisions and trade-offs</span><h2>Four design decisions and their costs</h2></div>
+  <div class="card dec"><h3>Time screens in a real browser first</h3><p class="why">Only a real browser sees the moment data appears. A screen slow for one person is slow for a hundred, so load testing comes later.</p><p class="alt rej">JMeter, k6 and NBomber as the starting point. They time the HTTP response, not the screen.</p></div>
+  <div class="card dec"><h3>OpenTelemetry behind one switch</h3><p class="why">Free, built into .NET 10, and the destination is a setting, not a rewrite. Switched off, it changes nothing.</p><p class="alt rej">The cloud provider's monitoring from my proposal: no portal access, and a cost per GB beyond a free allowance.</p></div>
+  <div class="card dec"><h3>Link browser to server by run and time window</h3><p class="why">Each run's first page request carries its run id in a trace header. Work started later inside the live connection cannot, so it is matched by the run's time window.</p><p class="alt">Only valid for one user and runs that never overlap, so runs go one at a time.</p></div>
+  <div class="card dec"><h3>Judge by improvement, not a fixed 3 second target</h3><p class="why">A screen that went from 25 s to 8.6 s still showed as failing. My senior and I dropped the target my own proposal had set.</p><p class="alt rej">Keeping the 3 second line. The dashboard still shows it in places.</p></div>
+</section>
+
+<section id="design">
+  <div class="sh"><span class="no">4 · Solution architecture</span><h2>Shared platform, one small folder per project</h2></div>
+  <p>Only the configuration names a product. The rest is shared.</p>
+  <figure class="card fig">
+    <svg viewBox="0 0 700 260" role="img" aria-label="Diagram of the platform: a real-browser runner reads a per-project configuration, drives the application under test and saves results files. The application sends traces to a collector and storage container that also holds the dashboards.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+      <rect class="grp" x="488" y="34" width="202" height="210" rx="10"/>
+      <text class="gl" x="500" y="237">One container</text>
+      <path class="edge" d="M190 81H238" marker-end="url(#ar)"/>
+      <path class="edge" d="M420 81H498" marker-end="url(#ar)"/>
+      <path class="edge" d="M590 116V150" marker-end="url(#ar)"/>
+      <path class="edge" d="M105 152V118" marker-end="url(#ar)"/>
+      <path class="edge" d="M160 116V134H330V150" marker-end="url(#ar)"/>
+      <path class="edge" d="M105 46V28H590V44" marker-end="url(#ar)"/>
+      <text class="el" x="195" y="72">run id</text>
+      <text class="el" x="434" y="72">traces</text>
+      <text class="el" x="300" y="22">run timings</text>
+      <g class="node hl"><rect x="20" y="46" width="170" height="70" rx="8"/><text x="36" y="76">Real-browser runner</text><text class="s" x="36" y="96">clock stops when usable</text></g>
+      <g class="node"><rect x="240" y="46" width="180" height="70" rx="8"/><text x="256" y="76">Application under test</text><text class="s" x="256" y="96">tracing behind one switch</text></g>
+      <g class="node"><rect x="500" y="46" width="180" height="70" rx="8"/><text x="516" y="76">Collector and storage</text><text class="s" x="516" y="96">traces, metrics, logs</text></g>
+      <g class="node"><rect x="500" y="152" width="180" height="70" rx="8"/><text x="516" y="182">Dashboards</text><text class="s" x="516" y="202">overview, developer view</text></g>
+      <g class="node hl"><rect x="20" y="152" width="170" height="70" rx="8"/><text x="36" y="182">Per-project config</text><text class="s" x="36" y="202">address, login, journeys</text></g>
+      <g class="node"><rect x="240" y="152" width="180" height="70" rx="8"/><text x="256" y="182">Results files</text><text class="s" x="256" y="202">one per session, kept</text></g>
+    </svg>
+    <figcaption>The run id correlates each browser run with its server traces.</figcaption>
+  </figure>
+  <ul class="pts" style="margin-top:18px">
+    <li><b>Readiness criteria per journey.</b> One small file per screen: a name, an address and a wait condition for the exact moment the screen is interactive. Never the load event or an idle network: a live-connection page is never idle.</li>
+  </ul>
+  <h3 class="h">How a second application would be added</h3>
+  <ol class="num-list">
+    <li>Add the setup method, five packages and four settings.</li>
+    <li>Copy the template folder and fill in the config.</li>
+    <li>Teach the runner to log in.</li>
+    <li>Write one journey file per screen.</li>
+    <li>Run a smoke run, then a labelled baseline.</li>
+  </ol>
+  <p class="note">The guide's estimate, 1.5 to 2 days for about five screens, is untested.</p>
+</section>
+
+<section id="build">
+  <div class="sh"><span class="no">5 · Implementation</span><h2>One day to build, two weeks to validate</h2></div>
+  <div class="card">
+    <ol class="flow">
+      <li><span class="when">28 Aug to 9 Sep 2026</span><b>First measurements, then a proposal</b>My first timings fell into traps. The proposal was marked "for discussion", and I cannot show it was formally approved.</li>
+      <li><span class="when">8 Oct</span><b>Ten-screen benchmark</b>The probe saved nothing, which is why the platform had to exist.</li>
+      <li><span class="when">13 Oct</span><b>Built and demonstrated in a day</b>From a written build guide: tracing in five services, the runner, two scripted screens, and a drill-down from screen to database procedure.</li>
+      <li><span class="when">14 to 22 Oct</span><b>Dashboards and five screens</b>Two dashboards, before and after on identical code, and three more journeys.</li>
+      <li><span class="when">23 to 27 Oct</span><b>Project-neutral, then real hosting</b>Every number now carries a project and a module. A cloud machine was not approved in time and is parked, so the hosted services sent telemetry to my laptop through a secure tunnel.</li>
+    </ol>
+  </div>
+  <p class="aside"><b>Roles and responsibilities.</b> I defined the method, made the design decisions, directed the build, signed off each readiness rule and reviewed every change. A senior engineer deployed to the hosted test environment.</p>
+</section>
+
+<section id="results">
+  <div class="sh"><span class="no">6 · Outcomes and metrics</span><h2>Slow paths identified, optimisation measured</h2></div>
+  <div class="card bars">
+    <div class="row"><div class="lbl">p95 load time, five screens summed <span>120.4 → 41.3 s</span></div><i style="width:100%"></i><i class="after" style="width:34.3%"></i></div>
+    <div class="row"><div class="lbl">Median (p50) load time, five screens summed <span>79.3 → 37.3 s</span></div><i style="width:65.9%"></i><i class="after" style="width:31%"></i></div>
+    <p class="legend">Grey is before, amber is after. Hosted test environment.</p>
+  </div>
+  <ul class="pts">
+    <li><b>Before any code changed,</b> the benchmark split ten screens: seven settled in <span class="num">3.7 to 5.6 s</span>, and the three reading the older (legacy) database took <span class="num">9.7 to 18.2 s</span>.</li>
+    <li><b>In its first real use,</b> failed runs fell from 16 of 160 to 0 of 100. <a href="slow-screens.html">The fixes are a separate case study.</a></li>
+  </ul>
+  <div class="limits"><b>Scope and limitations.</b> Before and after ran on different days. Times count completed runs only, so screens with failures looked better before than they were. An earlier after session was noisier.</div>
+</section>
+
+<section id="wrong">
+  <div class="sh"><span class="no">7 · Retrospective</span><h2>Most invalid results were measurement artefacts</h2></div>
+  <ul class="pts">
+    <li><b>A breakdown that did not add up.</b> Two runs took about 14 s, but the trace explained under 5 s, and I said so. The browser had sat about 10 s on four page-blocking files. Steps must now add up, with an explicit remainder.</li>
+    <li><b>I asked for a flattering comparison.</b> p95 before next to median after. A day later I made it the same statistic on both sides.</li>
+    <li><b>Not done.</b> No load testing, and it still runs from a laptop.</li>
+  </ul>
+  <h3 class="h">Measurement pitfalls and mitigations</h3>
+  <div class="card tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Pitfall</th><th>Symptom</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>The test itself adds load</td><td>Quick loads pushed a shared site from about 1 s to 17 s or more</td><td>One run at a time, with pauses</td></tr>
+        <tr><td>Loading rows</td><td>False fast readings</td><td>Wait for real rows and no placeholder</td></tr>
+        <tr><td>Debugger stalls</td><td>Services froze for 1 to 2 minutes</td><td>Release build, no debugger</td></tr>
+        <tr><td>Rounded percentiles</td><td>A 4.9 s median reported as 6.3 s</td><td>The runner computes from raw runs</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h">Process improvements</h3>
+  <ul class="pts">
+    <li>Check each "ready" rule against the old and new page before passing a number on.</li>
+    <li>Have someone else run a session from the guide.</li>
+  </ul>
+</section>
+
+<section id="docs">
+  <div class="sh"><span class="no">8 · Documentation</span><h2>Documents produced and their audience</h2></div>
+  <div class="card">
+    <ul class="doclist">
+      <li><b>Proposal</b><span class="len">7 pages</span><span class="for">For my seniors: the tool comparison, the phases and what I needed to start.</span></li>
+      <li><b>Build guide</b><span class="len">8 tasks</span><span class="for">For build day: design decisions, scope and a completion check per task.</span></li>
+      <li><b>Onboarding guide</b><span class="len">5 steps</span><span class="for">For a team adding a second application. Not yet used.</span></li>
+      <li><b>Three wiki pages</b><span class="len">draft, unreviewed</span><span class="for">For the team: how the platform works, how to run a session, and why these tools.</span></li>
+    </ul>
+  </div>
+</section>
+
+<p class="foot next-read"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="redesign-workflow.html">Next: agentic UI modernisation workflow →</a><span id="self-perf"></span></p>
+</article>
+<script src="perf.js"></script>
+</body>
+</html>

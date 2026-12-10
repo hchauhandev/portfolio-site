@@ -1,0 +1,5 @@
+# Keep text files as LF in the repository and the working copy
+* text=auto eol=lf
+*.png binary
+*.jpeg binary
+*.jpg binary

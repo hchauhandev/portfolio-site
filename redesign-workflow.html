@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic UI modernisation workflow with an independent test gate · Harsh Singh Chauhan</title>
+<meta name="description" content="Case study: a Claude Code plugin that redesigns a module in small slices, where an independent test agent must pass each slice before commit.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agentic UI modernisation workflow with an independent test gate · Harsh Singh Chauhan">
+<meta property="og:description" content="62 slices of a UI redesign, 47 of them through an independent test gate in 73 rounds, 33 defects caught before commit.">
+<meta name="theme-color" content="#0b1322">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article class="doc">
+<a class="back" href="index.html#work">← Harsh Singh Chauhan</a>
+<span class="eyebrow">Case study · AI engineering</span>
+<h1>An agentic build workflow with an independent test gate on every commit</h1>
+<p class="lead">I was redesigning a legacy application with an AI coding assistant, and manual review of every increment became the bottleneck. I built a workflow in which an independent test agent must pass each change before commit.</p>
+
+<div class="meta four">
+  <div><span>My role</span>Workflow design, direction and review</div>
+  <div><span>When</span>Sep to Oct 2026</div>
+  <div><span>Stack</span>Claude Code plugin, .NET, Blazor Server</div>
+  <div><span>Reading time</span>7 minutes</div>
+</div>
+
+<div class="card brief">
+  <div class="sub-label">Executive summary</div>
+  <dl class="rows">
+    <dt>Problem</dt><dd>Every slice of an AI-assisted UI redesign waited for my review.</dd>
+    <dt>Approach</dt><dd>A <b class="kw">Claude Code plugin</b> builds each slice in an isolated environment. A read-only <b class="kw">test agent</b> must pass it before commit.</dd>
+    <dt>Outcome</dt><dd><span class="num">62</span> slices delivered across five areas. <span class="num">47</span> went through the test gate in 73 rounds, 57% passed in the first round, and <span class="num">33</span> defects were caught before commit.</dd>
+    <dt>My role</dt><dd>I designed the workflow and reviewed each module. The assistant wrote the code under my direction.</dd>
+  </dl>
+</div>
+<ul class="toc">
+  <li><a href="#problem">Problem</a></li><li><a href="#investigation">Analysis</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#design">Architecture</a></li><li><a href="#build">Implementation</a></li><li><a href="#results">Outcomes</a></li><li><a href="#wrong">Retrospective</a></li><li><a href="#docs">Documentation</a></li>
+</ul>
+
+<section id="problem">
+  <div class="sh"><span class="no">1 · Problem statement</span><h2>Manual review as the delivery bottleneck</h2></div>
+  <p>A facilities planning platform for a public college system was getting a new look, drawn by the client's designers. A senior engineer had built the component library, the page frame and a global feature flag. I had to move whole modules across without changing what they do.</p>
+  <ul class="pains">
+    <li><b>Review on every slice</b>In the first full module, nine slices each stopped for my review, my commit word and my push word.</li>
+    <li><b>Other work in the same weeks</b>I had performance work on other branches.</li>
+    <li><b>A design file with gaps</b>Many screens had no design frame. The largest module had none.</li>
+    <li><b>View access only</b>The design file belongs to the client's designers. I could not connect a tool to it.</li>
+  </ul>
+</section>
+
+<section id="investigation">
+  <div class="sh"><span class="no">2 · Pilot and analysis</span><h2>A manual pilot defined the acceptance checks</h2></div>
+  <p>I automated nothing until I had delivered one full module by hand.</p>
+  <ul class="pts">
+    <li><b>Nine slices, each read by me.</b> I read every slice of the building assessment module in the IDE and the running app.</li>
+    <li><b>Unlisted behaviour.</b> Old screens had filters, dialogs and permission checks nobody had listed, so a check must also compare against the old screen.</li>
+  </ul>
+  <h3 class="h">Hypotheses tested</h3>
+  <div class="card tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Hypothesis</th><th>Test</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>A written procedure removes the bottleneck</td><td>Built one slice with it on 12 October</td><td><span class="verdict no">Rejected</span> I still read every slice.</td></tr>
+        <tr><td>Where old screen and design disagree, the old screen can win</td><td>Reviewed the first loop-built module</td><td><span class="verdict no">Rejected</span> All passed, and I still found a long list.</td></tr>
+        <tr><td>The loop can share a working copy</td><td>Another session copied 10 files into it</td><td><span class="verdict no">Rejected</span> Uncommitted work was overwritten. The loop got its own branch, ports and settings.</td></tr>
+        <tr><td>The tester can sign in by itself</td><td>It tried a second account type</td><td><span class="verdict no">Rejected</span> The assistant may not type credentials. I sign in by hand.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="sh"><span class="no">3 · Design decisions and trade-offs</span><h2>The test verdict gates the commit</h2></div>
+  <div class="card dec"><h3>A separate tester gates every commit</h3><p class="why">The builder tends to confirm its own work. The tester starts with a fresh context, cannot edit files or data, and returns PASS or FAIL with a defect list.</p><p class="alt rej">Keeping my word as the gate for every slice.</p></div>
+  <div class="card dec"><h3>The loop runs in its own copy of the app</h3><p class="why">I can stay on other branches. Two copies run on the same data, one with every redesign flag on and one with all off, so the tester sees old and new side by side.</p><p class="alt">I sign in by hand on both copies.</p></div>
+  <div class="card dec"><h3>Design frames are captured once as local images</h3><p class="why">A capture step saves one image per frame from my signed-in browser. Builder and tester compare against those.</p><p class="alt rej">A Figma connector or a personal token. Both needed rights I did not have.</p></div>
+  <div class="card dec"><h3>A flag per module on top of the global flag</h3><p class="why">A finished module can ship or wait on its own. New markup shows only when both flags are on, and a module flag is committed as off.</p><p class="alt">Each module's first slice must prove all three flag states.</p></div>
+</section>
+
+<section id="design">
+  <div class="sh"><span class="no">4 · Solution architecture</span><h2>Only a pass reaches the shared branch</h2></div>
+  <p>The plan lists every page, tab, dialog and button of a module and splits the work into slices. Each slice goes round this loop.</p>
+  <figure class="card fig">
+    <svg viewBox="0 0 700 380" role="img" aria-label="Flow diagram: plan, build, test by an independent tester, then a decision. A fail returns to build with the defect list, a pass goes to commit and then to my review.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+      <path class="edge" d="M170 155H216" marker-end="url(#ar)"/>
+      <path class="edge" d="M378 155H423" marker-end="url(#ar)"/>
+      <path class="edge dash" d="M535 84V118" marker-end="url(#ar)"/>
+      <path class="edge" d="M590 190V288" marker-end="url(#ar)"/>
+      <path class="edge" d="M480 290V240H298V192" marker-end="url(#ar)"/>
+      <text class="el" x="318" y="232">fail + defects</text>
+      <path class="edge" d="M425 325H380" marker-end="url(#ar)"/>
+      <text class="el" x="390" y="317">pass</text>
+      <path class="edge" d="M218 325H172" marker-end="url(#ar)"/>
+      <g class="node"><rect x="425" y="20" width="220" height="64" rx="8"/><text x="441" y="48">Compared against</text><text class="s" x="441" y="68">plan, design frame, old screen</text></g>
+      <g class="node"><rect x="10" y="120" width="160" height="70" rx="8"/><text x="26" y="150">Plan</text><text class="s" x="26" y="170">slices, frames cached</text></g>
+      <g class="node"><rect x="218" y="120" width="160" height="70" rx="8"/><text x="234" y="150">Build</text><text class="s" x="234" y="170">one slice at a time</text></g>
+      <g class="node hl"><rect x="425" y="120" width="220" height="70" rx="8"/><text x="441" y="150">Independent tester</text><text class="s" x="441" y="170">read-only, fresh context</text></g>
+      <g class="node"><rect x="425" y="290" width="220" height="70" rx="8"/><text x="441" y="320">Decide</text><text class="s" x="441" y="340">third fail: slice blocked</text></g>
+      <g class="node"><rect x="218" y="290" width="160" height="70" rx="8"/><text x="234" y="320">Commit and push</text><text class="s" x="234" y="340">one commit per slice</text></g>
+      <g class="node"><rect x="10" y="290" width="160" height="70" rx="8"/><text x="26" y="320">My review</text><text class="s" x="26" y="340">once per module</text></g>
+    </svg>
+    <figcaption>A fail returns only the listed defects to the builder. Only a pass is committed.</figcaption>
+  </figure>
+  <ul class="pts" style="margin-top:18px">
+    <li><b>The tester checks</b> that the old markup is untouched, the build is clean, behaviour matches the old screen and the screen matches its frame. Close enough is a fail.</li>
+    <li><b>Guardrails.</b> The loop stages files by name and rebases before every push. Its permission to push ends when I give an ad-hoc instruction.</li>
+  </ul>
+</section>
+
+<section id="build">
+  <div class="sh"><span class="no">5 · Implementation</span><h2>A small plugin and an evolving rule set</h2></div>
+  <div class="card">
+    <ol class="flow">
+      <li><span class="when">24 Sep to 8 Oct</span><b>Manual delivery</b>First screens in commits of 18 to 31 files, too large to review well. Then one module in nine slices.</li>
+      <li><span class="when">12 to 14 Oct</span><b>Procedure, then plugin</b>On 14 October the first plugin version was committed at 13:46 and its first slice was pushed at 14:32.</li>
+      <li><span class="when">14 to 16 Oct</span><b>Project planning through the loop</b>11 slices pushed in 3 hours 14 minutes. My review the next day tightened the rules.</li>
+      <li><span class="when">16 to 28 Oct</span><b>A project funding screen and fee billing</b>Nine and ten slices. The fee module had one design frame.</li>
+      <li><span class="when">21 to 22 Oct</span><b>Administration with no design frames</b>35 screens and dialogs in 21 slices, each modelled on an already redesigned screen.</li>
+    </ol>
+  </div>
+  <p style="margin-top:18px">The plugin is eight pieces and a read-me, 1,581 lines: an orchestrator skill, a test procedure, a tester agent definition, a script that builds and restarts an isolated copy of the app, a capture skill and three reference files.</p>
+  <p class="aside"><b>Roles and responsibilities.</b> The client's designers drew the new look. A senior engineer built the component library, the page frame and the global flag. Claude Code, an AI coding assistant, wrote the application code and the plugin's text from my instructions and corrections. The workflow design, approvals and reviews are mine.</p>
+</section>
+
+<section id="results">
+  <div class="sh"><span class="no">6 · Outcomes and metrics</span><h2>47 of 47 passed, 57% in the first round</h2></div>
+  <div class="card tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Area</th><th>Slices</th><th>Passed first round</th><th>Test rounds</th></tr></thead>
+      <tbody>
+        <tr><td>Building assessment</td><td>9</td><td class="dim">reviewed by hand</td><td class="dim">n/a</td></tr>
+        <tr><td>Project planning</td><td>13</td><td>5 of 12</td><td>19</td></tr>
+        <tr><td>Project funding screen</td><td>9</td><td>3 of 6</td><td>10</td></tr>
+        <tr><td>Fee billing</td><td>10</td><td>8 of 9</td><td>10</td></tr>
+        <tr><td>Administration</td><td>21</td><td>11 of 20</td><td>34</td></tr>
+        <tr class="total"><td>Total</td><td>62</td><td>27 of 47</td><td>73</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="pts" style="margin-top:22px">
+    <li>The tester stopped <span class="num">33 distinct defects</span> in 25 failed rounds, mostly layout or table fit (10) and parts of a screen painting late (9).</li>
+    <li>In the administration final audit, a second fix left a dialog stuck on its loading note. The tester raised a blocker, and the third fix passed.</li>
+  </ul>
+  <div class="limits"><b>Method and limitations.</b> Counts come from 70 saved tester reports and four plan status tables. The first-round rate does not measure final quality: my reviews still changed the result. Six loop-era slices skipped the tester, and three still have a test round owed. The tester cannot check anything that writes data. I did not time the work by hand, so I claim no time saved.</div>
+</section>
+
+<section id="wrong">
+  <div class="sh"><span class="no">7 · Retrospective</span><h2>The test gate was only as strict as its rules</h2></div>
+  <ul class="pts">
+    <li><b>Eleven passes, then a long list from me.</b> No tab frames had been cached, and the builder kept the old look wherever the two disagreed. Now every frame is cached before planning and every difference waits for my approval.</li>
+    <li><b>Three pushes I had not asked for.</b> The assistant pushed ad-hoc changes to the shared branch. I wrote the boundary into the plugin.</li>
+    <li><b>Manual review missed one too.</b> A timing race sat for 20 days in a slice I had reviewed by hand.</li>
+    <li><b>Reversed or parked.</b> I rejected a full skeleton while a dialog loads and restored the classic wording on one list. A 14-point follow-up plan has no commits.</li>
+  </ul>
+  <h3 class="h">Process improvements</h3>
+  <ul class="pts">
+    <li>Fix the contract before the tester. A test is only as good as what it tests against.</li>
+    <li>Isolate the loop and state where its autonomy ends on day one.</li>
+  </ul>
+</section>
+
+<section id="docs">
+  <div class="sh"><span class="no">8 · Documentation</span><h2>Documents produced and their audience</h2></div>
+  <div class="card">
+    <ul class="doclist">
+      <li><b>Design rules file</b><span class="len">477 lines</span><span class="for">For builder, tester and teammates. Every repeated review finding became a rule.</span></li>
+      <li><b>Tester procedure and definition</b><span class="len">124 + 19 lines</span><span class="for">For the tester: what it may not touch, what to check and how to report a defect.</span></li>
+      <li><b>Plan format</b><span class="len">69 lines</span><span class="for">For me: every plan lists screens, slices and deviations awaiting approval.</span></li>
+      <li><b>Plugin read-me</b><span class="len">124 lines</span><span class="for">For the two teammates given access: how to install it. Whether they used it is not verified.</span></li>
+    </ul>
+  </div>
+</section>
+
+<p class="foot next-read"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="sustainability-module.html">Next: sustainability reporting module →</a><span id="self-perf"></span></p>
+</article>
+<script src="perf.js"></script>
+</body>
+</html>

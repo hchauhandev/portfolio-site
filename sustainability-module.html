@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sustainability reporting module from a requirements workbook · Harsh Singh Chauhan</title>
+<meta name="description" content="Case study: the only requirement for a sustainability reporting module was a ten-sheet workbook of metrics, and I turned it into a working prototype with a written list of its gaps.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sustainability reporting module from a requirements workbook · Harsh Singh Chauhan">
+<meta property="og:description" content="Requirements analysis of a ten-sheet metrics workbook, a schema-driven design, the implementation and a documented list of known gaps.">
+<meta name="theme-color" content="#0b1322">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article class="doc">
+<a class="back" href="index.html#work">← Harsh Singh Chauhan</a>
+<span class="eyebrow">Case study · Module ownership</span>
+<h1>Sustainability reporting module: from a requirements workbook to a working prototype</h1>
+<p class="lead">A facilities planning platform for a public college system needed a yearly sustainability report from college districts. The only requirement artefact was a ten-sheet metrics workbook. I analysed it into functional requirements and delivered a working prototype.</p>
+
+<div class="meta four">
+  <div><span>My role</span>Module owner. Built most of it; one colleague assisted</div>
+  <div><span>When</span>Nov to Dec 2026</div>
+  <div><span>Stack</span>.NET 10, Razor Pages, SQL Server, SurveyJS, NUnit</div>
+  <div><span>Reading time</span>7 minutes</div>
+</div>
+
+<div class="card brief">
+  <div class="sub-label">Executive summary</div>
+  <dl class="rows">
+    <dt>Problem</dt><dd>Districts must report on seven climate goal areas each year. The only requirement was a workbook of metrics.</dd>
+    <dt>Approach</dt><dd><b class="kw">Requirements analysis</b> of the workbook's purpose statement into four functional requirements, a <b class="kw">schema-driven form</b> defined in JSON, and reuse of the platform's review workflow.</dd>
+    <dt>Outcome</dt><dd>A working 8-page prototype built from 4 to 17 November 2026: <span class="num">55</span> input questions, <span class="num">43</span> calculated fields, <span class="num">7</span> fields pre-filled from 3 existing data sources and <span class="num">103</span> unit test cases, with the known gaps documented.</dd>
+    <dt>My role</dt><dd>Module owner. I managed the work end to end and built most of it; one colleague assisted.</dd>
+  </dl>
+</div>
+<ul class="toc">
+  <li><a href="#problem">Problem</a></li><li><a href="#investigation">Analysis</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#design">Architecture</a></li><li><a href="#build">Implementation</a></li><li><a href="#results">Outcomes</a></li><li><a href="#wrong">Retrospective</a></li><li><a href="#docs">Documentation</a></li>
+</ul>
+
+<section id="problem">
+  <div class="sh"><span class="no">1 · Problem statement</span><h2>A metrics catalogue without a defined workflow</h2></div>
+  <p>The college system had set climate goals with two target years. Each district needed one yearly report, reviewed by the state office. I took over the module on 4 November 2026, with a prototype due on the 13th.</p>
+  <ul class="pains">
+    <li><b>No workflow defined</b>The workbook says what to measure, in which unit and from which source, not how a district submits anything.</li>
+    <li><b>Unsettled metric definitions</b>7 of its 44 metrics have no shared formula, and vehicle miles is defined two ways.</li>
+    <li><b>Fragmented data sources</b>Energy sat in one module, buildings in another, the rest in spreadsheets and outside tools.</li>
+    <li><b>New domain, first feature ownership</b>It was my first time managing a feature, in a new domain, with the QA engineer mostly on leave.</li>
+  </ul>
+</section>
+
+<section id="investigation">
+  <div class="sh"><span class="no">2 · Requirements analysis</span><h2>One purpose statement, four functional requirements</h2></div>
+  <p>The project manager had already converted the workbook into tickets. I traced each ticket back to the source.</p>
+  <ul class="pts">
+    <li><b>Purpose statement decomposed.</b> The workbook's one-sentence purpose holds four functional requirements: select a baseline year, benchmark in 2026, track progress toward the two target years, and reuse existing data.</li>
+    <li><b>Traceability check.</b> On 10 November I compared workbook, tickets and build, sheet by sheet. Every metric had a field. The gaps were in data entry and in the review workflow.</li>
+  </ul>
+  <h3 class="h">Hypotheses tested</h3>
+  <div class="card tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Hypothesis</th><th>Test</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>The tickets cover the workbook.</td><td>Compared sheet by sheet: one page reused data, and nothing marked a report as final.</td><td><span class="verdict part">Partially confirmed</span></td></tr>
+        <tr><td>Pre-fill should always take the source's latest figure.</td><td>One case: a district corrects a missed bill, and the next load erases the correction.</td><td><span class="verdict no">Rejected</span></td></tr>
+        <tr><td>Moving the baseline is hard because of extra clicks.</td><td>An approved report opens read-only, so an approved year could never become the baseline.</td><td><span class="verdict no">Rejected</span></td></tr>
+        <tr><td>More baseline rules make a safer prototype.</td><td>93 unit tests passed, yet a senior engineer and I found it confusing. The workbook states three rules.</td><td><span class="verdict no">Rejected</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="sh"><span class="no">3 · Design decisions and trade-offs</span><h2>Implement the stated requirements, keep change inexpensive</h2></div>
+  <div class="card dec"><h3>Schema-driven form definition, not hard-coded screens</h3><p class="why">Each page is one JSON file of questions, formulas and checks. Adding a question means editing a file, and two people never edit the same file.</p><p class="alt">The goal formulas exist twice: in the page files, and in server code for the overview.</p></div>
+  <div class="card dec"><h3>Answers stored as a versioned JSON document</h3><p class="why">Questions change often in a prototype, and a column per question would need a database change each time. The version lets an old report open with the old form.</p><p class="alt">Question names can never be renamed, because answers are stored under them.</p></div>
+  <div class="card dec"><h3>Pre-fill only empty fields</h3><p class="why">A district must be able to correct a figure and keep the correction. A saved zero counts as an answer.</p><p class="alt">A pre-filled figure does not follow later corrections in its source.</p></div>
+  <div class="card dec"><h3>Implement only the baseline rules the workbook states</h3><p class="why">It states three: districts select a baseline year, it is preserved once established, and 2026 is the benchmark. Rules are easier to add later than to explain now.</p><p class="alt rej">A freeze at submit, a separate permission and a "provisional" note. I built them, then removed them as our rules, not the client's.</p></div>
+</section>
+
+<section id="design">
+  <div class="sh"><span class="no">4 · Solution architecture</span><h2>One request path, three pre-fill sources</h2></div>
+  <p>The module adds one page, one group of API calls and one database table.</p>
+  <figure class="card fig">
+    <svg viewBox="0 0 700 390" role="img" aria-label="The browser calls the web app, which joins the question files and calls the main API. The API reads and writes the main database and reads the older database through a legacy data API.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+      <path class="edge" d="M190 195H258" marker-end="url(#ar)"/>
+      <text class="el" x="197" y="186">requests</text>
+      <path class="edge" d="M440 195H508" marker-end="url(#ar)"/>
+      <text class="el" x="458" y="186">calls</text>
+      <path class="edge" d="M350 160V102" marker-end="url(#ar)"/>
+      <text class="el" x="358" y="135">joins 8 files</text>
+      <path class="edge" d="M600 160V102" marker-end="url(#ar)"/>
+      <text class="el" x="608" y="135">save, load</text>
+      <path class="edge" d="M600 230V288" marker-end="url(#ar)"/>
+      <text class="el" x="608" y="264">pre-fill</text>
+      <path class="edge" d="M510 325H442" marker-end="url(#ar)"/>
+      <text class="el" x="453" y="316">queries</text>
+      <g class="node hl"><rect x="260" y="30" width="180" height="70" rx="8"/><text x="276" y="60">Question files</text><text class="s" x="276" y="80">one JSON file per page</text></g>
+      <g class="node"><rect x="510" y="30" width="180" height="70" rx="8"/><text x="526" y="60">Main database</text><text class="s" x="526" y="80">reports, energy usage</text></g>
+      <g class="node"><rect x="10" y="160" width="180" height="70" rx="8"/><text x="26" y="190">Browser</text><text class="s" x="26" y="210">form, formulas, checks</text></g>
+      <g class="node hl"><rect x="260" y="160" width="180" height="70" rx="8"/><text x="276" y="190">Web app</text><text class="s" x="276" y="210">rights, pre-fill rule</text></g>
+      <g class="node"><rect x="510" y="160" width="180" height="70" rx="8"/><text x="526" y="190">Main API</text><text class="s" x="526" y="210">every read and write</text></g>
+      <g class="node"><rect x="260" y="290" width="180" height="70" rx="8"/><text x="276" y="320">Legacy database</text><text class="s" x="276" y="340">buildings, enrollment</text></g>
+      <g class="node"><rect x="510" y="290" width="180" height="70" rx="8"/><text x="526" y="320">Legacy data API</text><text class="s" x="526" y="340">two read-only lookups</text></g>
+    </svg>
+    <figcaption>Every request goes browser, web app, API. Pre-fill reads energy usage from the main database, buildings and enrollment from the older one.</figcaption>
+  </figure>
+  <ul class="pts" style="margin-top:18px">
+    <li>The browser never reaches an API or a database directly. A failed pre-fill source is logged and skipped; the report still opens.</li>
+    <li>My 12-slide design for the next source, ENERGY STAR Portfolio Manager, has one interface and one connector per source. The report reads only stored values, so an outside outage cannot break it. The chain works on the practice site; the connector is not built.</li>
+  </ul>
+</section>
+
+<section id="build">
+  <div class="sh"><span class="no">5 · Implementation</span><h2>Incremental delivery, 4 to 17 November</h2></div>
+  <div class="card">
+    <ol class="flow">
+      <li><span class="when">4 Nov</span><b>Form engine</b>A loader joins the page files and names a broken one. It is its own class, so tests need no browser.</li>
+      <li><span class="when">5 to 10 Nov</span><b>Saving and seven pages</b>Saving and the energy page came with a colleague's help. I built the other six pages against worked examples.</li>
+      <li><span class="when">10 to 12 Nov</span><b>Review workflow and lock</b>Five statuses on the platform's workflow engine. The API refuses a save to a locked report, whatever the browser sends.</li>
+      <li><span class="when">6 to 16 Nov</span><b>Baseline year, three times</b>A colleague's first version was a Yes/No question on each year. Mine were a header dialog with extra rules, then one dropdown.</li>
+      <li><span class="when">16 Nov</span><b>Statewide overview</b>One table for the state office. The statewide row adds up district figures before working out percentages.</li>
+      <li><span class="when">16 to 19 Nov</span><b>Report download and integration design</b>I built the download, then parked it. The integration design followed.</li>
+    </ol>
+  </div>
+  <p class="aside"><b>Roles and responsibilities.</b> I owned the module end to end and built most of it; one colleague assisted on the module shell, saving, the energy page and pre-fill. The project manager wrote the first tickets. I reviewed and tested every change before commit.</p>
+</section>
+
+<section id="results">
+  <div class="sh"><span class="no">6 · Outcomes and metrics</span><h2>Requirements coverage and known gaps</h2></div>
+  <div class="card tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Requirement</th><th>Implementation</th></tr></thead>
+      <tbody>
+        <tr><td>Select a baseline year</td><td>One dropdown. The database allows one baseline per district.</td></tr>
+        <tr><td>Benchmark in 2026</td><td>Seven pages, one per topic sheet.</td></tr>
+        <tr><td>Track progress to the target years</td><td>Progress blocks on five pages compare the year with the baseline.</td></tr>
+        <tr><td>Reuse existing data</td><td>7 figures pre-filled from energy usage, space inventory and enrollment data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="limits"><b>Scope and limitations.</b> This shows scope, not performance or adoption. The hosted release was not mine to run and had not started on 18 November, after the 13 November due date. No independent QA result is on record. Accepted weak points: answers are checked only in the browser, the last save wins when two people edit one report, and the automatic year roll has never run live.</div>
+</section>
+
+<section id="wrong">
+  <div class="sh"><span class="no">7 · Retrospective</span><h2>Rework, removed scope and review findings</h2></div>
+  <ul class="pts">
+    <li><b>I agreed a rule the ticket had already decided the other way.</b> A colleague's first version of pre-fill overwrote answers, as agreed, and had to be rebuilt. I now read the acceptance criteria first.</li>
+    <li><b>My second baseline design lasted one day.</b> The rework removed 592 lines and a database column.</li>
+    <li><b>I built a report download the workbook never asks for.</b> My seniors ruled that its layout must come from the client. Only a "coming soon" button shipped.</li>
+    <li><b>I could not explain every layer of the request path at first.</b> Before committing I traced one action from page to database and documented each layer.</li>
+  </ul>
+  <h3 class="h">Process improvements</h3>
+  <ul class="pts">
+    <li>Read the client's workbook on day one, not when the build is nearly done.</li>
+    <li>Address the nine findings of an automated code review, all deferred for the prototype.</li>
+  </ul>
+</section>
+
+<section id="docs">
+  <div class="sh"><span class="no">8 · Documentation</span><h2>Documents produced and their audience</h2></div>
+  <div class="card">
+    <ul class="doclist">
+      <li><b>Business explainer</b><span class="len">14 pages</span><span class="for">For me, on day one: the module explained without the tickets.</span></li>
+      <li><b>Handover guide</b><span class="len">30 pages</span><span class="for">For whoever presents or continues the work: decisions, walkthroughs, known gaps.</span></li>
+      <li><b>Prototype overview</b><span class="len">30 pages</span><span class="for">Part A for the people who asked for the module, Part B for maintainers.</span></li>
+      <li><b>Business analysis and solution plan</b><span class="len">26 pages</span><span class="for">For business review: 13 pain points, 16 rules, 12 open decisions, each labelled observed, hypothesis or proposed.</span></li>
+    </ul>
+  </div>
+</section>
+
+<p class="foot next-read"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="slow-screens.html">Next: query optimisation on five screens →</a><span id="self-perf"></span></p>
+</article>
+<script src="perf.js"></script>
+</body>
+</html>
