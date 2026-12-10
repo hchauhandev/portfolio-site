@@ -261,8 +261,6 @@ body::before,.nav,.btns,.skip,.foot,.links,#contact{display:none}.print-only{dis
 .method li{background:var(--card);padding:14px 18px;font-size:.9rem;counter-increment:m;display:grid;grid-template-columns:30px 168px 1fr;gap:0 10px;align-items:baseline}
 .method li::before{content:counter(m,decimal-leading-zero);font:400 .72rem var(--mono);color:var(--acc)}
 .method b{color:var(--white);font-weight:600;font-size:.94rem}
-.method em{display:block;font:400 .72rem var(--mono);color:var(--acc);margin-top:4px}
-.method em::before{content:"Deliverable: ";color:var(--mute)}
 .case .rows{grid-template-columns:86px 1fr;margin-top:6px}
 .case .rows dd{font-size:.92rem}
 
