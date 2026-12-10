@@ -77,14 +77,14 @@
 </section>
 
 <section id="work">
-  <div class="sh"><h2>Case studies</h2><p>Four pieces of client work, each a seven minute read.</p></div>
+  <div class="sh"><h2>Case studies</h2><p>Four pieces of client work, each a five to seven minute read.</p></div>
 
   <div class="card item case">
-    <div class="item-top"><div><h4><a href="sustainability-module.html">Sustainability reporting module from a requirements workbook</a></h4><p class="what">Module ownership · sustainability reporting for college districts</p></div><span class="tag net">.NET</span></div>
+    <div class="item-top"><div><h4><a href="sustainability-module.html">From idea to architecture: turning a spreadsheet into a working system</a></h4><p class="what">Solution design · sustainability reporting for college districts</p></div><span class="tag net">.NET</span></div>
     <dl class="rows">
-      <dt>Problem</dt><dd>The only requirement artefact was a ten-sheet metrics workbook. It defined what to measure, not the workflow, the data sources or the acceptance criteria.</dd>
-      <dt>Approach</dt><dd><b class="kw">Requirements analysis</b> of the workbook into four functional requirements, a <b class="kw">schema-driven form definition</b> in JSON instead of hard-coded screens, and reuse of the platform's existing review workflow.</dd>
-      <dt>Outcome</dt><dd class="res">A working prototype in two weeks: <span class="num">55</span> input questions, <span class="num">43</span> calculated fields, <span class="num">83</span> unit tests and a 30-page handover guide that lists the known gaps.</dd>
+      <dt>Problem</dt><dd>The client had an idea and a spreadsheet of what to measure. There were no screens, no workflow and no rules, and nobody knew how it would fit into the product.</dd>
+      <dt>Approach</dt><dd><b class="kw">Purpose first</b>, then a design built for change: a form described as data so a new question is one file, <b class="kw">reuse</b> of the data and workflow the platform already had, and an early <b class="kw">integration</b> with the outside system the spreadsheet named as future scope.</dd>
+      <dt>Outcome</dt><dd class="res">A working system built from a rough requirement. The client was happy with it and asked for access to try it.</dd>
     </dl>
     <div class="item-foot"><ul class="chips"><li>.NET 10</li><li>ASP.NET Core</li><li>EF Core</li><li>SurveyJS</li></ul><a class="go" href="sustainability-module.html">Read the case study</a></div>
   </div>
@@ -161,7 +161,7 @@
       <div class="card item">
         <div class="item-top"><div><h4>Facilities planning platform</h4><p class="what">Planning, funding and inventory platform for a public college system</p></div><span class="tag net">.NET</span></div>
         <ul class="pts">
-          <li><b>Owned a new sustainability reporting module.</b> From a requirements workbook to a working prototype in two weeks. I managed the work and built most of it, with one colleague assisting. <a href="sustainability-module.html">Case study</a></li>
+          <li><b>Owned a new sustainability reporting module.</b> From a requirements workbook to a working prototype in two weeks. I planned the work, delegated it and built most of it. <a href="sustainability-module.html">Case study</a></li>
           <li><b>Reduced median load time on five screens by 53%.</b> From <span class="num">15.9 s to 7.5 s</span>, with failed loads from 16 to 0, using six new stored procedures verified row for row against the originals. <a href="slow-screens.html">Case study</a></li>
           <li><b>Built the performance testing platform.</b> Real-browser timing with distributed tracing down to the SQL, piloted on this product and built so other .NET applications can reuse it. <a href="perf-platform.html">Case study</a></li>
           <li><b>Built the agentic workflow behind the UI redesign.</b> A Claude Code plugin that rebuilds screens in small slices, with an independent test agent gating every commit. <a href="redesign-workflow.html">Case study</a></li>
