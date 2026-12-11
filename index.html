@@ -131,15 +131,15 @@
       <li><a class="row" href="perf-platform.html">
         <span class="n">03</span>
         <div>
-          <span class="cat">Observability</span>
-          <h3>Performance testing platform with <span class="nb">end-to-end</span> tracing</h3>
-          <p class="what">A reusable platform for .NET applications</p>
+          <span class="cat">Performance engineering</span>
+          <h3>Measuring what the user feels: designing a performance testing platform</h3>
+          <p class="what">My own project · built to work for any web application</p>
           <dl class="rows">
-            <dt>Problem</dt><dd>Slow screens were reported but there was no baseline, and HTTP-level load tools measure server response, not time to interactive.</dd>
-            <dt>Approach</dt><dd>Mapped the application layers against tool coverage, then built a <b class="kw">Playwright</b> runner that times real-browser journeys and correlates each run with <b class="kw">OpenTelemetry</b> traces down to the SQL.</dd>
-            <dt>Outcome</dt><dd class="res"><span class="num">10</span> screens benchmarked before any code change and <span class="num">1,533</span> timed runs across 51 sessions. The first optimisation was measured end to end with it.</dd>
+            <dt>Problem</dt><dd>Load testing tools time the server's reply. On many web applications the data arrives after that reply, so a screen can test as fast while a person is still waiting.</dd>
+            <dt>Approach</dt><dd>Researched the existing tools first, then combined open-source parts: a <b class="kw">Playwright</b> runner that times each screen until it is usable, <b class="kw">OpenTelemetry</b> traces down to the SQL query, and Tempo, Prometheus and Grafana in one Docker container.</dd>
+            <dt>Outcome</dt><dd class="res">On a hosted test environment the slow-case (p95) wait across five screens fell by <span class="num">66%</span>, and failed visits from <span class="num">16 to 0</span>. A second application has since joined through configuration.</dd>
           </dl>
-          <ul class="tags"><li>Playwright</li><li>OpenTelemetry</li><li>Grafana</li></ul>
+          <ul class="tags"><li>Playwright</li><li>OpenTelemetry</li><li>Prometheus</li><li>Grafana</li><li>Docker</li></ul>
         </div>
         <span class="arrow" aria-hidden="true">→</span>
       </a></li>

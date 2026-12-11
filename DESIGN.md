@@ -50,6 +50,7 @@ They are for the two places that do not change with the theme: the contact panel
 - The dark values sit inside `@media screen`, so a printed page or PDF is always light.
 - The button needs JavaScript, so it is hidden when the script has not run. Without JavaScript the site is light.
 - Never write a rule for one theme only. If a component needs a colour the tokens do not have, add a token with both values.
+- Screenshots are not recoloured. Pick or crop them so they sit well on both backgrounds.
 
 ## Type
 
@@ -136,6 +137,8 @@ A logo sits in a 48px white rounded tile with a thin border, so logos of differe
 The tile stays white in the dark theme, because logos are drawn for a white background.
 Give every image an `alt` text.
 No screenshots of client systems.
+A screenshot of my own tool goes in `figure.fig.card` as an `img` inside a link to the full-size file, with a full `alt` text and a one-line `figcaption`.
+Images live in `img/<page>/`.
 
 ## Diagrams
 

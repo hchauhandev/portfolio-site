@@ -198,6 +198,8 @@ background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur
 .sh h2{font:500 2rem/1.18 var(--head);letter-spacing:-.02em;color:var(--ink);margin:6px 0 0}
 .doc h3.h{font:500 1.3rem/1.3 var(--head);color:var(--ink);margin:32px 0 12px}
 .doc code{font-family:var(--mono);font-size:.88em;color:var(--acc)}
+.doc pre{margin:18px 0 0;padding:16px 18px;background:var(--tint);border-radius:12px;overflow-x:auto;font:400 .8rem/1.65 var(--mono);color:var(--ink)}
+.doc pre code{font-size:1em;color:inherit}
 .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;border-top:2px solid var(--ink);margin:32px 0 22px}
 .meta.four{grid-template-columns:repeat(4,1fr)}
 .meta div{padding:12px 0;border-bottom:1px solid var(--line);font-size:.88rem;color:var(--ink)}
@@ -233,6 +235,8 @@ background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur
 .dec .alt.rej::before{content:"Rejected: "}
 .fig{margin:6px 0 0}
 .fig svg{width:100%;height:auto;display:block}
+.fig a{display:block}
+.fig img{display:block;width:100%;height:auto;border-radius:8px}
 .fig figcaption{font-size:.82rem;color:var(--mute);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .fig .node rect{fill:var(--surface);stroke:var(--line2);stroke-width:1.2}
 .fig .node.hl rect{stroke:var(--acc);fill:var(--acc-soft)}
@@ -322,7 +326,7 @@ background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur
   .method li{grid-template-columns:36px 1fr}.method li>span{grid-column:2}
   .doclist li{grid-template-columns:1fr}.doclist .len{padding-top:0}
   .tbl{min-width:520px}
-  .fig{overflow-x:auto}.fig svg{min-width:600px}
+  .fig{overflow-x:auto}.fig svg,.fig img{min-width:600px}
   .cv-contact{text-align:left}.cv-skills{grid-template-columns:1fr;gap:0}.cv-skills dd{margin-bottom:8px}
   .cv-head h1{font-size:2.1rem}
   .edu{flex-direction:column}
