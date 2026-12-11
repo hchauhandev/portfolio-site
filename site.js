@@ -5,6 +5,29 @@
   const toggle = document.getElementById('toggle');
   const menu = document.getElementById('menu');
 
+  // Theme. The site starts in light. The script in <head> has already set data-theme before first
+  // paint, to dark only if the visitor chose it earlier. This wires the button and saves the choice.
+  const root = document.documentElement;
+  const themeButton = document.getElementById('theme');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const isTheme = value => value === 'dark' || value === 'light';
+  const applyTheme = theme => {
+    root.dataset.theme = theme;
+    if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    if (!themeButton) return;
+    const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+  };
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  if (themeButton) themeButton.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', next); } catch { /* private mode: the choice lasts for this page only */ }
+    applyTheme(next);
+  });
+  // A choice made in another open tab of the site applies here too.
+  addEventListener('storage', e => { if (e.key === 'theme' && isTheme(e.newValue)) applyTheme(e.newValue); });
+
   // Navigation pill: shrinks and gains a shadow once the page scrolls.
   if (nav) {
     const onScroll = () => nav.classList.toggle('scrolled', scrollY > 12);

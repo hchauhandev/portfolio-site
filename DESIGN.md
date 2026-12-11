@@ -16,22 +16,40 @@ The whole design lives in two files: `style.css` and `site.js`.
 ## Tokens
 
 All colours and fonts are CSS variables at the top of `style.css`.
-Never hard-code a colour or a font in a page.
+Never hard-code a colour or a font in a page or in a component rule.
+Every colour token has a light and a dark value, so a component built from tokens works in both themes without extra work.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--bg` | `#fbfbfd` | Page background |
-| `--surface` | `#fff` | Cards and the navigation pill |
-| `--ink` | `#0e1525` | Headings, strong text, dark buttons |
-| `--body` | `#414a5c` | Running text |
-| `--mute` | `#6b7588` | Secondary text, small labels |
-| `--line` | `#e4e7ec` | Rules and borders |
-| `--line2` | `#cfd4de` | Stronger borders, diagram outlines |
-| `--acc` | `#3b4fd8` | The accent |
-| `--acc-soft` | `#eceefc` | Accent background: active menu item, highlighted diagram node |
-| `--tint` | `#f4f5fb` | Quiet panels, tag pills, row hover |
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#fbfbfd` | `#0c111d` | Page background |
+| `--surface` | `#fff` | `#131a2a` | Cards, diagram boxes, the phone menu |
+| `--ink` | `#0e1525` | `#eef1f8` | Headings, strong text, solid buttons |
+| `--body` | `#414a5c` | `#b4bccb` | Running text |
+| `--mute` | `#6b7588` | `#8a94a8` | Secondary text, small labels |
+| `--line` | `#e4e7ec` | `#232c40` | Rules and borders |
+| `--line2` | `#cfd4de` | `#343f58` | Stronger borders, diagram outlines |
+| `--acc` | `#3b4fd8` | `#8c9cff` | The accent |
+| `--acc-soft` | `#eceefc` | `#1c2447` | Accent background: active menu item, highlighted diagram node |
+| `--acc-mid` | `#b9c1f5` | `#3d4a8c` | Accent border |
+| `--tint` | `#f4f5fb` | `#161d2e` | Quiet panels, tag pills, row hover |
+| `--on-ink`, `--on-acc` | `#fff` | `#0c111d` | Text on a solid ink or accent background |
+| `--edge` | `#64748b` | `#7f8aa3` | Diagram arrows |
+| `--bar` | `#cdd3df` | `#364058` | The "before" bar in a chart |
+| `--panel`, `--panel-edge` | `#0e1525` | `#131a2a`, `#232c40` | The contact panel |
 
-The only colours outside this table are the three verdict badges (red, green, amber) in the hypothesis tables.
+Smaller token groups follow the same pattern: `--nav-bg` and `--shade` for the navigation pill and its shadow, and `--no-*`, `--yes-*`, `--part-*` for the three verdict badges.
+
+Five values are the same in both themes: `--night`, `--night-body`, `--night-line`, `--paper` and `--paper-soft`.
+They are for the two places that do not change with the theme: the contact panel, which is always dark, and logo tiles, which are always white.
+
+## Themes
+
+- The site has a light and a dark theme. The round button in the navigation pill switches between them.
+- The site always starts in light, whatever the visitor's system setting. A click on the button is saved in the browser and applies from then on, on every page.
+- The theme is the `data-theme` attribute on `<html>`. A one-line script in each page's `<head>` sets it before the first paint, so there is no flash of the wrong theme.
+- The dark values sit inside `@media screen`, so a printed page or PDF is always light.
+- The button needs JavaScript, so it is hidden when the script has not run. Without JavaScript the site is light.
+- Never write a rule for one theme only. If a component needs a colour the tokens do not have, add a token with both values.
 
 ## Type
 
@@ -77,7 +95,9 @@ Both page types share the same navigation pill, the same footer and the same scr
 - One fixed pill at the top of every page. It shrinks slightly and gains a shadow after scrolling.
 - The menu lists the home page sections. On article pages the same links point to `index.html#section`.
 - The menu item for the section in view is marked. A home section without its own menu item names its parent with `data-nav`.
-- Below 900px the menu becomes a "Menu" button that opens a dropdown. Resume moves into the dropdown.
+- The right end of the pill holds the theme button, then Resume.
+- Below 900px the menu becomes a "Menu" button that opens a dropdown. Resume moves into the dropdown, and the theme button stays in the pill.
+- The pill must fit on one line down to 320px wide. The name shortens with an ellipsis before anything is pushed out.
 - Every element that a link can jump to needs a `scroll-margin-top`, so the heading is not hidden under the pill.
 
 ## Components
@@ -109,10 +129,11 @@ Do not nest a card in a card.
 
 **Buttons.**
 Pill shaped.
-One dark primary button per group, the rest outlined.
+One solid primary button per group, the rest outlined.
 
 **Logos and images.**
 A logo sits in a 48px white rounded tile with a thin border, so logos of different shapes look consistent.
+The tile stays white in the dark theme, because logos are drawn for a white background.
 Give every image an `alt` text.
 No screenshots of client systems.
 
@@ -121,8 +142,8 @@ No screenshots of client systems.
 - Inline SVG inside `figure.fig.card`, with an `aria-label` on the SVG and a one-line `figcaption`.
 - `viewBox="0 0 700 H"`. The diagram scales with the column and scrolls sideways on phones.
 - Use the shared classes only: `.node`, `.node.hl` for the highlighted box, `.edge`, `.edge.dash`, `.el` for an arrow label, `.grp` and `.gl` for a group and its label.
-- White boxes, grey outlines, the accent only for the one thing the diagram is about.
-- No colours set inside the SVG, except the arrowhead fill `#64748b`.
+- Plain boxes with grey outlines, the accent only for the one thing the diagram is about.
+- No colours set inside the SVG. The arrowhead keeps a `fill` attribute as a fallback, and the stylesheet overrides it with `--edge`.
 
 ## Motion
 
@@ -152,12 +173,12 @@ No screenshots of client systems.
 2. Use `article.doc` and open with `.back`, `.eyebrow`, `h1`, `.lead`, then `.meta`.
 3. Build the body from the components above. Add CSS only when nothing fits, and add it to `style.css`, never inline.
 4. Link the page from the home page, and add a "next" link from the neighbouring page.
-5. Check it at 1280px and 375px wide: no console errors, no sideways scroll, anchors clear the navigation, images load.
+5. Check it at 1280px and 375px wide, in both themes: no console errors, no sideways scroll, anchors clear the navigation, images load.
 
 ## Adding a component
 
 1. Check the table above first. Most needs are already covered.
 2. Build it from the tokens: no new colour, no new font, no new radius beyond 12 to 14px for panels and 999px for pills.
 3. Decide whether it is a row (rules) or a box (card) using the rule above.
-4. Give it a phone layout in the same change.
+4. Give it a phone layout in the same change, and look at it in both themes.
 5. Add it to the table in this file.
