@@ -1,0 +1,91 @@
+// Shared behaviour for every page. Each block checks that its elements exist, so one file serves all pages.
+(() => {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('toggle');
+  const menu = document.getElementById('menu');
+
+  // Navigation pill: shrinks and gains a shadow once the page scrolls.
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('scrolled', scrollY > 12);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Phone menu: the button opens the section links as a dropdown under the pill.
+  if (nav && toggle && menu) {
+    const setOpen = open => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  }
+
+  // Scroll fade. Only blocks that start below the fold are hidden, so nothing visible on load flickers
+  // and the page is complete without JavaScript.
+  const blocks = document.querySelectorAll('.home section, .home .contact, .doc section');
+  if (blocks.length && !reducedMotion && 'IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+    }), { threshold: 0.06 });
+    blocks.forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); reveal.observe(el); }
+    });
+  }
+
+  // Scroll spy on the home page: mark the menu link of the section in view.
+  // A section without its own menu entry names the entry to mark in data-nav.
+  // The hero is watched too: it has no menu entry, so reaching it clears the mark.
+  const spied = document.querySelectorAll('.home .hero[id], .home section[id], .home .contact[id]');
+  if (spied.length && menu && 'IntersectionObserver' in window) {
+    const links = [...menu.querySelectorAll('a')];
+    const spy = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const target = e.target.dataset.nav || '#' + e.target.id;
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === target));
+    }), { rootMargin: '-30% 0px -65% 0px' });
+    spied.forEach(el => spy.observe(el));
+  }
+
+  // Process stepper: advances on its own, pauses on hover or focus, and responds to clicks.
+  // The phase text lives in the markup; this only chooses which one is shown.
+  const stepper = document.getElementById('stepper');
+  const detail = document.getElementById('stepdetail');
+  if (stepper && detail) {
+    const items = [...stepper.children];
+    const [title, text] = detail.children;
+    let current = 0, paused = false;
+    const show = index => {
+      current = index;
+      items.forEach((item, n) => {
+        const button = item.querySelector('button');
+        button.classList.toggle('on', n === index);
+        button.classList.toggle('done', n < index);
+        if (n === index) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current');
+      });
+      stepper.style.setProperty('--p', index / (items.length - 1));
+      title.textContent = items[index].querySelector('.name').textContent;
+      text.textContent = items[index].querySelector('p').textContent;
+    };
+    items.forEach((item, n) => item.querySelector('button').addEventListener('click', () => show(n)));
+    const box = stepper.parentElement;
+    ['mouseenter', 'focusin'].forEach(type => box.addEventListener(type, () => { paused = true; }));
+    ['mouseleave', 'focusout'].forEach(type => box.addEventListener(type, () => { paused = false; }));
+    detail.hidden = false;
+    show(0);
+    if (!reducedMotion) setInterval(() => { if (!paused && !document.hidden) show((current + 1) % items.length); }, 2800);
+  }
+
+  // Tenure like "3 yrs 5 mos", counted to the current month so it never goes stale.
+  document.querySelectorAll('.tenure').forEach(el => {
+    const [year, month] = el.dataset.from.split('-').map(Number), now = new Date();
+    const total = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month) + 1;
+    const yrs = Math.floor(total / 12), mos = total % 12;
+    el.textContent = [yrs && yrs + ' yr' + (yrs > 1 ? 's' : ''), mos && mos + ' mo' + (mos > 1 ? 's' : '')].filter(Boolean).join(' ');
+  });
+
+  // Footer reports this page's own load time.
+  addEventListener('load', () => setTimeout(() => {
+    const entry = performance.getEntriesByType('navigation')[0], el = document.getElementById('self-perf');
+    if (entry && el) el.textContent = `This page loaded in ${Math.round(entry.loadEventStart)} ms in your browser (first byte ${Math.round(entry.responseStart)} ms).`;
+  }, 0));
+})();

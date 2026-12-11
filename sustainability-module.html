@@ -8,14 +8,34 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="From idea to architecture: turning a spreadsheet into a working system · Harsh Singh Chauhan">
 <meta property="og:description" content="How I take a rough business idea to a working architecture: purpose first, design for change, reuse what exists, look ahead.">
-<meta name="theme-color" content="#0b1322">
+<meta name="theme-color" content="#fbfbfd">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html"><span class="avatar">HC</span>Harsh Singh Chauhan</a>
+  <nav aria-label="Sections"><ul class="menu" id="menu">
+    <li><a href="index.html#summary">Summary</a></li>
+    <li><a href="index.html#process">Process</a></li>
+    <li><a href="index.html#work" class="on">Case studies</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li class="m-only"><a href="resume.html">Resume</a></li>
+  </ul></nav>
+  <a class="cta" href="resume.html">Resume</a>
+  <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="main">
 <article class="doc">
 <a class="back" href="index.html#work">← Harsh Singh Chauhan</a>
 <span class="eyebrow">Case study · Solution design</span>
@@ -39,7 +59,7 @@
 </div>
 
 <h3 class="h" style="margin-top:36px">How I approached it</h3>
-<ol class="method" style="margin-bottom:64px">
+<ol class="method">
   <li><b><a href="#purpose">Purpose first</a></b><span>Read the idea for what the system is for, not for its list of fields.</span></li>
   <li><b><a href="#change">Design for change</a></b><span>Find what will change most and make that cheap.</span></li>
   <li><b><a href="#reuse">Reuse what exists</a></b><span>Use the data and workflows already there before building new ones.</span></li>
@@ -53,7 +73,7 @@
   <p>What I received was a <b class="kw">ten-sheet spreadsheet</b>. It listed what to measure and in which unit. Neither the client nor we knew how this would fit into the product, and I had <b class="kw">nine days</b> to show a first working version.</p>
   <figure class="card fig">
     <svg viewBox="0 0 700 300" role="img" aria-label="The spreadsheet gave three things: what to measure, in which unit, and where the data might come from. A system needs five more: who enters and approves, screens and checks, where answers are stored, how to reuse existing data, and how to change it later.">
-      <defs><marker id="ar0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+      <defs><marker id="ar0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
       <text class="gl" x="10" y="20">What the spreadsheet gave</text>
       <text class="gl" x="380" y="20">What a system needs</text>
       <path class="edge" d="M292 109H376" marker-end="url(#ar0)"/>
@@ -98,7 +118,7 @@
   <p style="margin-top:1em">I chose the second and found <b class="kw">SurveyJS</b>, an open-source library that draws a form from a plain text (JSON) description. It was already in use elsewhere on older versions, so I compared its release lines and picked the long-term-support one.</p>
   <figure class="card fig">
     <svg viewBox="0 0 700 236" role="img" aria-label="A hand-built field touches the screen, server code, a database column, regression testing and a release. A field described as data is one edit to a JSON file.">
-      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
       <text class="gl" x="10" y="20">Adding a question, hand-built</text>
       <path class="edge" d="M130 58H148" marker-end="url(#ar1)"/>
       <path class="edge" d="M270 58H288" marker-end="url(#ar1)"/>
@@ -130,7 +150,7 @@
   <p style="margin-top:1em">Approvals followed the same thinking: the platform already had a review workflow, so I reused it.</p>
   <figure class="card fig">
     <svg viewBox="0 0 700 326" role="img" aria-label="Energy data, building data and student numbers already in the platform fill in the report. A form definition draws the form. An outside tool can also fill in the report through a prototype connector. Submitted reports go through the platform's existing review workflow, and approved ones appear in a statewide overview.">
-      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
       <text class="gl" x="10" y="72">Already in the platform</text>
       <path class="edge" d="M180 107H222V163"/>
       <path class="edge" d="M180 219H222V163"/>
@@ -167,7 +187,7 @@
   </ul>
   <figure class="card fig" style="margin-top:18px">
     <svg viewBox="0 0 700 222" role="img" aria-label="The outside tool is read by a connector, which saves values in the platform's own database. The report reads only those stored values. A second source can use the same contract, and manual entry stays available.">
-      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
       <path class="edge" d="M152 65H178" marker-end="url(#ar3)"/>
       <path class="edge" d="M344 65H370" marker-end="url(#ar3)"/>
       <path class="edge" d="M536 65H562" marker-end="url(#ar3)"/>
@@ -206,8 +226,21 @@
   <div class="limits"><b>Where it stands.</b> It is a prototype. The outside connection is proven on the provider's test site. The form builder is future scope.</div>
 </section>
 
-<p class="foot next-read"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="slow-screens.html">Next: query optimisation on five screens →</a><span id="self-perf"></span></p>
+<nav class="next-read" aria-label="More case studies"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="slow-screens.html">Next: query optimisation on five screens →</a></nav>
 </article>
-<script src="perf.js"></script>
+</main>
+
+<footer class="site-foot narrow">
+  <span>Harsh Singh Chauhan</span>
+  <ul class="links">
+    <li><a href="https://github.com/hchauhandev" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/harshschauhan/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+    <li><a href="https://leetcode.com/u/Harsh-541/" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 17l-3.5 3.5a3.5 3.5 0 0 1-5 0L4 17a3.5 3.5 0 0 1 0-5l7-7M9 14h11M14 2L8.5 7.5"/></svg></a></li>
+    <li><a href="mailto:harshchauhan.go@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></a></li>
+  </ul>
+  <span id="self-perf"></span>
+</footer>
+
+<script src="site.js"></script>
 </body>
 </html>
