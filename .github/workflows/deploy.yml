@@ -1,0 +1,46 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# A newer push replaces a deploy that is still running.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Everything in the repository is the site, except tooling, notes and drafts.
+      - name: Collect the site files
+        run: rsync -a --exclude='.*' --exclude='*.md' --exclude='samples' ./ _site/
+
+      # Stop the deploy if a page points at a local file that was not collected.
+      - name: Check local links
+        working-directory: _site
+        run: |
+          missing=0
+          for f in $(grep -oh '\(href\|src\)="[^"#:?]*"' *.html | sed 's/.*="//; s/"$//' | sort -u); do
+            [ -e "$f" ] || { echo "Missing: $f"; missing=1; }
+          done
+          exit $missing
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
