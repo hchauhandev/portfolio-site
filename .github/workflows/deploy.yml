@@ -29,11 +29,12 @@ jobs:
         run: rsync -a --exclude='.*' --exclude='*.md' --exclude='samples' ./ _site/
 
       # Stop the deploy if a page points at a local file that was not collected.
+      # Addresses on other hosts are skipped: those with a scheme, and those starting with "//".
       - name: Check local links
         working-directory: _site
         run: |
           missing=0
-          for f in $(grep -oh '\(href\|src\)="[^"#:?]*"' *.html | sed 's/.*="//; s/"$//' | sort -u); do
+          for f in $(grep -oh '\(href\|src\)="[^"#:?]*"' *.html | sed 's/.*="//; s/"$//' | grep -v '^//' | sort -u); do
             [ -e "$f" ] || { echo "Missing: $f"; missing=1; }
           done
           exit $missing

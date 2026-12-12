@@ -190,7 +190,7 @@ Images live in `img/<page>/`.
 
 ## Adding a page
 
-1. Copy the `<head>`, the navigation, the footer and the script tag from an existing page of the same type.
+1. Copy the `<head>`, the navigation, the footer and the two script tags at the end of `<body>` from an existing page of the same type. The second tag is the GoatCounter visitor counter, and a page without it is not counted.
 2. Use `article.doc` and open with `.back`, `.eyebrow`, `h1`, `.lead`, then `.meta`.
 3. Build the body from the components above. Add CSS only when nothing fits, and add it to `style.css`, never inline.
 4. Link the page from the home page, and add a "next" link from the neighbouring page.
