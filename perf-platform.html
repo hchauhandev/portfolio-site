@@ -43,60 +43,60 @@
 <a class="back" href="index.html#work">← Harsh Singh Chauhan</a>
 <span class="eyebrow">Case study · Performance engineering</span>
 <h1>Measuring what the user feels: designing a performance testing platform</h1>
-<p class="lead">A server can reply in a fraction of a second while the person is still waiting for the screen to fill with data. Load testing tools measure the reply. I built a platform on open-source tools that measures the wait: the time until each screen is usable, traced end to end down to the SQL query. A new application joins through one configuration file and a short script per screen.</p>
+<p class="lead">A server can finish its reply while the person is still waiting for the screen to fill with data. Load testing tools measure the reply. I built a platform on open-source tools that measures the wait: the time until each screen is usable, traced down to the SQL query. A new application joins through one configuration file and a short script per screen.</p>
 
 <div class="meta four">
   <div><span>My role</span>Design and build, my own project</div>
   <div><span>When</span>Aug to Dec 2026</div>
   <div><span>Stack</span>TypeScript, Playwright, OpenTelemetry, Tempo, Prometheus, Grafana, Docker</div>
-  <div><span>Reading time</span>8 minutes</div>
+  <div><span>Reading time</span>7 minutes</div>
 </div>
+<p class="src"><span>Source code</span><a href="https://github.com/hchauhandev/perf-testing-platform" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>hchauhandev/perf-testing-platform on GitHub</a></p>
 
 <div class="card brief">
   <div class="sub-label">In one minute</div>
   <dl class="rows">
-    <dt>Situation</dt><dd>I had performance optimisation work on a business application: make its screens feel fast. To know a fix really worked I needed numbers I could trust, and no free tool measured what the person at the screen actually waits for.</dd>
-    <dt>My job</dt><dd>Research what already exists, then design and build a platform that measures the time until a screen is usable, explains it with traces, and works for any web application.</dd>
-    <dt>Result</dt><dd>It measured a real optimisation end to end on a hosted test environment: 66% less waiting across five screens in the slow case (p95), and failed visits down from 16 to 0. A second application has since joined through configuration.</dd>
+    <dt>Situation</dt><dd>I had performance optimisation work on a business application. To know a fix really worked I needed numbers I could trust: the wait a person feels, and the cause behind it.</dd>
+    <dt>My job</dt><dd>Research what exists, then design and build a platform that times each screen until it is usable and explains the time with traces.</dd>
+    <dt>Result</dt><dd>It measured a real optimisation on a hosted test environment: 66% less waiting across five screens in the slow case (p95), and failed visits down from 16 to 0.</dd>
   </dl>
 </div>
 
 <h3 class="h" style="margin-top:36px">How I approached it</h3>
 <ol class="method">
-  <li><b><a href="#research">Research first</a></b><span>Look for something to plug in before building anything.</span></li>
-  <li><b><a href="#design">Design from open parts</a></b><span>One platform assembled from open-source tools.</span></li>
+  <li><b><a href="#research">Research first</a></b><span>Plug in before building.</span></li>
+  <li><b><a href="#design">Design from open parts</a></b><span>Assembled from open-source tools.</span></li>
   <li><b><a href="#measure">Measure "usable"</a></b><span>A real browser and one rule per screen.</span></li>
-  <li><b><a href="#trace">Trace end to end</a></b><span>Follow a visit from the browser to the SQL query.</span></li>
-  <li><b><a href="#reuse">Build for reuse</a></b><span>A new application is configuration, not new code.</span></li>
+  <li><b><a href="#trace">Trace end to end</a></b><span>From the browser to the SQL query.</span></li>
+  <li><b><a href="#reuse">Build for reuse</a></b><span>A new application is one folder.</span></li>
 </ol>
 
 <section id="start">
   <div class="sh"><span class="no">The motivation</span><h2>Prove an optimisation with real numbers</h2></div>
-  <p>My task was performance optimisation on a business application: make its screens feel fast for the people who use them every day. The task was the optimisation itself. But I wanted to be sure each change really helped, and to show it as <b class="kw">numbers on a screen that anyone could read</b>, not as a stopwatch reading and an opinion.</p>
-  <p>So I made the measuring a project of my own, with one condition: it must work for any web application, not only this one. The product I work on was the first thing I measured with it. A second application followed, and the applications I build myself are next.</p>
+  <p>My task was <a href="slow-screens.html">performance optimisation on a business application</a>: make its screens feel fast. I wanted to be sure each change really helped, and to show it as <b class="kw">numbers on a screen that anyone could read</b>, not as a stopwatch reading and an opinion.</p>
+  <p>So I made the measuring a project of my own, with one condition: it must work for any web application. The product I work on was the first thing I measured. The applications I build myself are next.</p>
 </section>
 
 <section id="research">
   <div class="sh"><span class="no">Step 1 · Research first</span><h2>Look for something to plug in first</h2></div>
-  <p>Good engineering is not building everything from scratch. If a free tool already solves the problem, the right move is to integrate it. So before writing any code I looked at what exists.</p>
+  <p>If a free tool already solves the problem, the right move is to integrate it, so I first compared the options I knew of. Time was short: a quick comparison, not a survey of the market.</p>
   <div class="card tbl-wrap" style="margin-top:18px">
     <table class="tbl">
       <thead><tr><th>Option</th><th>What it measures</th><th>Where it stops</th></tr></thead>
       <tbody>
         <tr><td>Load testing tools (k6, JMeter)</td><td class="dim">HTTP response time under load</td><td class="dim">At the server's reply</td></tr>
-        <tr><td>Browser audit tools (Lighthouse)</td><td class="dim">Page-load metrics in a real browser</td><td class="dim">One generic rule for "loaded"</td></tr>
-        <tr><td>The cloud provider's monitoring</td><td class="dim">Server-side traces and metrics</td><td class="dim">Paid, and blind to the browser</td></tr>
+        <tr><td>The cloud provider's monitoring</td><td class="dim">Server-side traces and metrics</td><td class="dim">Paid by data volume</td></tr>
         <tr class="total"><td>Open-source parts, combined</td><td>Exactly what I define, at every layer</td><td>The glue has to be built</td></tr>
       </tbody>
     </table>
   </div>
-  <p style="margin-top:1em">The gap is easiest to see on the application I had in front of me. It is built with <b class="kw">Blazor Server</b>: the server returns the page quickly, then pushes the data over a WebSocket connection (SignalR) that stays open. The HTTP response is fast and the wait comes after it. A tool that times the response reports a fast screen while the person is still looking at an empty table.</p>
-  <p>Nothing free gave me three things together: the time until usable, the cause behind it, and reuse across applications. But every part I needed existed as open source. So I built only what was missing: the runner and the glue between the parts.</p>
+  <p style="margin-top:1em">The application in front of me is built with <b class="kw">Blazor Server</b>: the server returns the page first, then pushes the data over a WebSocket connection (SignalR) that stays open. In the visit shown in <a href="#trace">Step 4</a>, the reply starts after 1.6 seconds and the screen is usable after 8.7. A tool that times the response reports the first number while the person still looks at an empty table.</p>
+  <p>None of the options gave me three things together: the time until usable, the cause behind it, and reuse across applications. Every part I needed existed as open source, so I built only what was missing: the runner and the glue.</p>
 </section>
 
 <section id="design">
   <div class="sh"><span class="no">Step 2 · Design from open parts</span><h2>One platform from open-source parts</h2></div>
-  <p>The design question was what the platform must observe. The browser: when is the screen usable. The web application and its APIs: which request or call is slow. The database: which query. The runtime: CPU and the thread pool. Each tool in the stack covers one of those.</p>
+  <p>The platform has to observe four places: the browser, the application and its APIs, the database and the runtime.</p>
   <figure class="card fig">
     <svg viewBox="0 0 700 300" role="img" aria-label="Architecture of the platform. A project folder with a config file and screen scripts configures the runner. The runner, built on Playwright, opens the application under test in a real browser and passes a trace id. The application, instrumented with the OpenTelemetry SDK, sends spans and metrics over OTLP to the OpenTelemetry Collector. The runner sends its visit span and the p50 and p95 times to the same collector. The collector passes traces to Tempo and metrics to Prometheus, and Grafana reads both. Collector, Tempo, Prometheus and Grafana run in one Docker container.">
       <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
@@ -122,28 +122,31 @@
       <g class="node"><rect x="260" y="228" width="160" height="42" rx="8"/><text x="276" y="247">Prometheus</text><text class="s" x="276" y="262">metric store</text></g>
       <g class="node hl"><rect x="490" y="185" width="180" height="64" rx="8"/><text x="506" y="213">Grafana</text><text class="s" x="506" y="231">overview, developer view</text></g>
     </svg>
-    <figcaption>The platform. The runner and the project folder are mine. The rest are open-source tools wired together, and the four in the lower row start as one Docker container.</figcaption>
+    <figcaption>The runner and the project folder are mine. The rest is open source.</figcaption>
   </figure>
   <div class="card tbl-wrap" style="margin-top:18px">
     <table class="tbl">
       <thead><tr><th>Tool</th><th>What it is</th><th>Its job here</th></tr></thead>
       <tbody>
         <tr><td>Playwright</td><td class="dim">Browser automation library</td><td>Drives a real Chromium browser and times each screen</td></tr>
-        <tr><td>OpenTelemetry</td><td class="dim">Open standard and SDK for telemetry: traces, metrics, logs</td><td>Instruments the application: a span for every request, service call and SQL query</td></tr>
-        <tr><td>OpenTelemetry Collector</td><td class="dim">Receiver and router for telemetry</td><td>Takes everything in over OTLP and passes it to the stores</td></tr>
-        <tr><td>Tempo</td><td class="dim">Trace store from Grafana Labs</td><td>Keeps every trace, with no sampling</td></tr>
-        <tr><td>Prometheus</td><td class="dim">Time-series database for metrics</td><td>Holds p50 and p95 per screen and session, plus runtime metrics</td></tr>
+        <tr><td>OpenTelemetry</td><td class="dim">Open standard and SDK for telemetry</td><td>A span for every request, service call and SQL query. Its Collector routes it all to the stores</td></tr>
+        <tr><td>Tempo</td><td class="dim">Trace store</td><td>Keeps every trace, with no sampling</td></tr>
+        <tr><td>Prometheus</td><td class="dim">Metrics database</td><td>Holds p50 and p95 per screen and session, plus runtime metrics</td></tr>
         <tr><td>Grafana</td><td class="dim">Dashboards over many data sources</td><td>An overview for everyone, a developer view for the cause</td></tr>
-        <tr><td>Docker</td><td class="dim">Container runtime</td><td>Starts the whole stack with one command</td></tr>
+        <tr><td>Docker</td><td class="dim">Container runtime</td><td>Starts collector, stores and Grafana with one command</td></tr>
       </tbody>
     </table>
   </div>
-  <p style="margin-top:1em">I chose OpenTelemetry over the cloud provider's monitoring because it is free and vendor-neutral: where the telemetry goes is a setting, not a rewrite. In the application it sits behind <b class="kw">one feature switch</b>, off by default, and touches no business logic.</p>
+  <figure class="card fig" style="margin-top:18px">
+    <a href="img/perf/architecture.svg"><img src="img/perf/architecture.svg" width="1400" height="800" loading="lazy" alt="The platform in three columns. Measure: the runner, with a project folder and a core, drives a headless Chromium browser and writes one results file per session. Application under test: any web application, drawn as a black box, with OpenTelemetry switched on in every service. Store and show: one Docker container with the OpenTelemetry Collector, Tempo and Prometheus, and Grafana with an overview, a developer view and trace exploration. The browser sends HTTPS requests with a trace id to the application, the application sends traces and metrics to the collector, and the runner sends its own telemetry there too. Dashed boxes are planned: slowdown detection, nightly sessions and a hosted Grafana."></a>
+    <figcaption>The same platform in detail. The application is a black box; dashed boxes are planned.</figcaption>
+  </figure>
+  <p style="margin-top:1em">I chose OpenTelemetry over the cloud provider's monitoring because it is free and vendor-neutral: where the telemetry goes is a setting, not a rewrite. In the application it sits behind <b class="kw">one feature switch</b>, off by default.</p>
 </section>
 
 <section id="measure">
   <div class="sh"><span class="no">Step 3 · Measure "usable"</span><h2>Time until usable, one rule per screen</h2></div>
-  <p>A browser's own <code>load</code> event is no use on a page with an open connection, because the page never goes quiet. So each screen gets a short script with one rule: the selector that only matches once a person can actually work.</p>
+  <p>A browser's own signals do not help here. The <code>load</code> event fires before the data arrives, and the network never goes idle on an open connection. So each screen gets a short script with one rule: the selector that only matches once a person can work.</p>
 <pre><code>const roomList: Journey = {
   name: 'room-list',
   path: '/rooms',
@@ -153,18 +156,19 @@
     await page.waitForFunction(() =&gt; !document.querySelector('table.rooms .loading'));
   },
 };</code></pre>
-  <p>Choosing the rule takes care. My first rule for one screen waited for the table to appear. The table was there, but the drop-downs inside its rows were still empty, so nobody could use it yet. The rule became: <b class="kw">every row's drop-down has its values</b>.</p>
+  <p>Choosing the rule takes care. My first rule for one screen waited for the table to appear. The table was there, but the drop-downs in its rows were still empty, so nobody could use it. The rule became: <b class="kw">every row's drop-down has its values</b>.</p>
   <ul class="pts">
-    <li><b>20 cold visits per screen.</b> Each visit gets a fresh browser context with an empty cache. One warm-up run is discarded first, because it includes services starting up.</li>
-    <li><b>p50 and p95, not the average.</b> Sorted by time, the 10th of 20 visits is the typical case (p50) and the 19th is the slow case (p95). One bad visit can pull an average to a time nobody waited.</li>
-    <li><b>Raw results are the source of truth.</b> Every visit is written to a JSON file with the commit and the environment, so any number on a dashboard can be recomputed.</li>
+    <li><b>20 cold visits per screen.</b> Each visit gets a fresh browser context with an empty cache, after one discarded warm-up run. One run over all screens is a session. Twenty visits keep a session to roughly half an hour, and sessions run at different times of day, so busy and quiet periods are both covered.</li>
+    <li><b>A failed visit is counted, not hidden.</b> A visit fails when the application shows its error page or the screen is not usable within 60 seconds.</li>
+    <li><b>p50 and p95, not the average.</b> Sorted by time, the 10th of 20 visits is the typical case (p50) and the 19th is the slow case (p95). One bad visit can distort an average.</li>
+    <li><b>Raw results are the source of truth.</b> Every visit is written to a JSON file with its commit and environment, so any dashboard number can be recomputed.</li>
   </ul>
 </section>
 
 <section id="trace">
   <div class="sh"><span class="no">Step 4 · Trace end to end</span><h2>From the browser visit to the SQL query</h2></div>
-  <p>A number without a cause is half an answer. With <b class="kw">distributed tracing</b>, one visit becomes one trace: a tree of spans, each a timed piece of work such as a request, a call between services or a database query.</p>
-  <p>The runner adds a W3C trace context header (<code>traceparent</code>) to the page request, so the server's spans join the visit. The data, though, arrives over the SignalR connection, whose messages carry no headers, so the trace id cannot follow. I correlate that work to the visit by its time window instead.</p>
+  <p>A number without a cause is half an answer. <b class="kw">Distributed tracing</b> records each timed piece of work as a span: a request, a call between services, a database query. Spans that belong together form a trace, a tree that shows what called what.</p>
+  <p>The runner adds a W3C trace context header (<code>traceparent</code>) to the page request, so the server's spans for that request join the visit's trace. The data, though, arrives over the SignalR connection, whose messages carry no headers, so that work lands in traces of its own. I correlate those to the visit by its time window.</p>
   <figure class="card fig">
     <svg viewBox="0 0 700 116" role="img" aria-label="One typical visit of 8.7 seconds split into four steps that add up: the server builds the page in 1.58 seconds, the browser loads scripts in 2.22 seconds, the connection starts in 0.54 seconds, and the data arrives over the connection in 4.38 seconds.">
       <text class="gl" x="10" y="20">One typical visit: 8.7 s until usable</text>
@@ -177,18 +181,17 @@
       <text class="el" x="308" y="104">0.54 s</text>
       <text class="el" x="688" y="104" text-anchor="end">4.38 s</text>
     </svg>
-    <figcaption>The steps of one typical visit after the fix, on the hosted test environment, as the developer view reports them. The steps must add up to the measured wait, and anything left over is shown as "unexplained".</figcaption>
+    <figcaption>The steps of one typical visit after the fix, as the developer view reports them.</figcaption>
   </figure>
   <figure class="card fig" style="margin-top:18px">
     <a href="img/perf/developer-view-queries.png"><img src="img/perf/developer-view-queries.png" width="1456" height="410" loading="lazy" alt="A table from the developer view listing the queries behind one screen, with the slow-case time and the calls per run for each. One stored procedure takes 14.1 seconds, two others take 2.13 and 1.12 seconds, and the remaining five take 8 milliseconds or less."></a>
-    <figcaption>The developer view for one screen before the fix: one stored procedure dominates the wait and almost everything else is milliseconds. Query names are replaced with plain descriptions.</figcaption>
+    <figcaption>The developer view for one screen before the fix: one stored procedure dominates the wait. Query names are replaced with plain descriptions.</figcaption>
   </figure>
-  <p class="aside"><b>The trade-off.</b> Correlating by time window only holds when nothing else is running. So visits run one at a time, with one user, and this way of linking would have to change for a load test.</p>
 </section>
 
 <section id="reuse">
-  <div class="sh"><span class="no">Step 5 · Build for reuse</span><h2>A new application is configuration</h2></div>
-  <p>Nothing in the core names a product. An application is one folder: a <code>config.yaml</code>, a login script, and one short script per screen like the one above.</p>
+  <div class="sh"><span class="no">Step 5 · Build for reuse</span><h2>A new application is one folder</h2></div>
+  <p>Nothing in the core names a product. An application is one folder: a <code>config.yaml</code>, a login script, and one short script per screen.</p>
 <pre><code>project: claims-portal
 module: Claims
 environments:
@@ -200,41 +203,40 @@ mode: cold        # empty browser cache each visit
 journeys:
   - name: claim-list
     file: journeys/claim-list.ts</code></pre>
-  <p>The dashboards read project, module, environment and screen from the data, so a new entry appears in their drop-downs by itself. For the server-side view the application also needs OpenTelemetry switched on. The browser timing works without it.</p>
-  <p>A second application has since joined this way and is measured on the same dashboards.</p>
+  <p>The dashboards read project, module, environment and screen from the data, so a new entry appears in their drop-downs by itself.</p>
+  <p>So far the platform has fully measured one product. Adding another application the same way worked as a trial, not a full onboarding. The steps are in <a href="https://github.com/hchauhandev/perf-testing-platform/blob/main/docs/guides/onboard-a-project.md">an onboarding guide</a>.</p>
 </section>
 
 <section id="outcome">
   <div class="sh"><span class="no">The result</span><h2>From "it feels slow" to evidence</h2></div>
-  <p>The first real use was a before-and-after measurement of an optimisation on the hosted test environment: five screens, 20 cold visits each, the same statistic on both sides. The hosted services exported their telemetry over OTLP to the collector on my laptop through a secure HTTPS tunnel. A colleague deployed the traced build.</p>
+  <p>The first real use was a before-and-after measurement of an optimisation on the hosted test environment: five screens, with sessions before <a href="slow-screens.html#twin">the fix</a> and a session after it, and the same statistic on both sides. The hosted services sent their telemetry to the collector on my laptop through a secure tunnel. A colleague deployed the traced build.</p>
   <figure class="card fig">
-    <a href="img/perf/overview-dashboard.png"><img src="img/perf/overview-dashboard-top.png" width="2000" height="838" loading="lazy" alt="The overview dashboard. It states where and when the test ran, 160 visits measured before and 100 after, and shows the slow-case time until usable for five screens. Before and after in seconds: 55.5 to 9.1, 18.5 to 9.0, 18.0 to 7.6, 16.8 to 6.4 and 11.5 to 9.1."></a>
-    <figcaption>The overview dashboard: slow-case (p95) wait per screen, before in red and after in green. Open it for the full view.</figcaption>
+    <a href="img/perf/overview-per-screen.png"><img src="img/perf/overview-per-screen.png" width="1930" height="416" loading="lazy" alt="A panel from the overview dashboard showing the slow-case time until usable for five screens, before and after the fix. In seconds: 55.5 to 9.1, 18.5 to 9.0, 18.0 to 7.6, 16.8 to 6.4 and 11.5 to 9.1."></a>
+    <figcaption>The overview dashboard: slow-case (p95) wait per screen, before (red) and after (green).</figcaption>
   </figure>
-  <p style="margin-top:1em">In the slow case, the five screens together needed <b class="kw">66% less waiting</b> after the fix, and every one of them was faster, by between 21% and 84%. Failed visits went from 16 of 160 to 0 of 100. These are cold visits measured the hard way on purpose: a fresh browser and an empty cache every time. The fixes themselves are <a href="slow-screens.html">a separate case study</a>.</p>
+  <p style="margin-top:1em">In the slow case, the five screens together needed <b class="kw">66% less waiting</b> after the fix, and every one of them was faster, by between 21% and 84%. Failed visits went from 16 to none.</p>
 </section>
 
 <section id="watch">
   <div class="sh"><span class="no">Along the way</span><h2>What I ran into, and what to watch for</h2></div>
-  <p>The hard part of performance testing turned out to be trusting the measurement. These are the situations I met, and anyone building something similar is likely to meet them too.</p>
   <ul class="pts">
-    <li><b>The test can become the load.</b> On a shared environment, a burst of quick visits slows the application and distorts every number. Run visits one at a time with pauses, and cool down after repeated failures.</li>
-    <li><b>A breakdown has to add up.</b> When the steps of a visit explain less than the measured wait, something is unmeasured. An explicit "unexplained" line exposed time the browser spent on render-blocking scripts, which no server trace can show.</li>
-    <li><b>A fixed target can hide real progress.</b> A rule such as "p95 under 3 seconds" marks a screen that became almost three times faster as a failure. Compare the same statistic before and after instead.</li>
+    <li><b>The test can become the load.</b> On a shared environment, a burst of quick visits slows the application and distorts every number. Run visits one at a time with pauses.</li>
+    <li><b>A breakdown has to add up.</b> When the steps of a visit explain less than the measured wait, something is unmeasured. An "unexplained" line exposed time the browser spent on render-blocking scripts.</li>
+    <li><b>A fixed target can hide real progress.</b> A rule such as "p95 under 3 seconds" fails a screen that became almost three times faster. Compare before and after instead.</li>
   </ul>
-  <div class="limits"><b>Trade-offs and what is next.</b> I scoped this version to speed for one user, because that was the question in front of me and the answer was needed quickly. So there is no load testing yet. It is the next phase I plan to add. The platform still runs from a laptop, and the bundled stores are meant for development and testing, not production.</div>
+  <div class="limits"><b>Trade-offs and what is next.</b> This version measures speed for one user, the question I had. Linking by time window only holds when nothing else is running, so there is no load testing yet. That is next, and the linking will change for it. It still runs from a laptop, and the bundled stores are for development and testing, not production.</div>
 </section>
 
-<nav class="next-read" aria-label="More case studies"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="redesign-workflow.html">Next: agentic UI modernisation workflow →</a></nav>
+<nav class="next-read" aria-label="More case studies"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="redesign-workflow.html">Next: a Claude Code plugin with a test gate →</a></nav>
 </article>
 </main>
 
 <footer class="site-foot narrow">
   <span>Harsh Singh Chauhan</span>
   <ul class="links">
-    <li><a href="https://github.com/hchauhandev" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
-    <li><a href="https://www.linkedin.com/in/harshschauhan/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
-    <li><a href="https://leetcode.com/u/Harsh-541/" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 17l-3.5 3.5a3.5 3.5 0 0 1-5 0L4 17a3.5 3.5 0 0 1 0-5l7-7M9 14h11M14 2L8.5 7.5"/></svg></a></li>
+    <li><a href="https://github.com/hchauhandev" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/harshschauhan/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+    <li><a href="https://leetcode.com/u/Harsh-541/" aria-label="LeetCode" title="LeetCode" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 17l-3.5 3.5a3.5 3.5 0 0 1-5 0L4 17a3.5 3.5 0 0 1 0-5l7-7M9 14h11M14 2L8.5 7.5"/></svg></a></li>
     <li><a href="mailto:harshchauhan.go@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></a></li>
   </ul>
   <span id="self-perf"></span>
