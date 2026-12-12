@@ -40,6 +40,16 @@ img{max-width:100%}
 .btn{display:inline-flex;align-items:center;font:600 .9rem var(--sans);padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
 .btn:hover{border-color:var(--ink);transform:translateY(-1px)}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}.btn.primary:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+/* Note shown after an email link is clicked: the address and a Gmail link. Built and shown by site.js.
+   left, right and auto margins centre it without halving the room it has on a phone. */
+.mailnote{position:fixed;left:14px;right:14px;bottom:20px;z-index:30;width:fit-content;max-width:calc(100% - 28px);margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:14px 50px 14px 18px;
+background:var(--ink);color:var(--on-ink);border-radius:16px;box-shadow:0 18px 40px -18px rgba(var(--shade),.5);font:500 .86rem/1.4 var(--sans)}
+.mailnote[hidden]{display:none}
+.mailnote .addr{font:500 .84rem var(--mono);user-select:all;overflow-wrap:anywhere}
+.mailnote a{font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.mailnote button{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:999px;background:none;color:inherit;font:400 1.2rem/1 var(--sans);cursor:pointer}
+.mailnote button:hover{background:rgba(127,127,127,.28)}
+.mailnote :focus-visible{outline-color:currentColor}
 .actions,.btns{display:flex;flex-wrap:wrap;gap:10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .tags li{font:400 .72rem var(--mono);color:var(--body);background:var(--tint);border-radius:999px;padding:3px 11px}
@@ -338,7 +348,7 @@ background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur
 @media print{
   :root{--bg:#fff;--tint:#f4f4f6}
   body{font-size:12.5px}
-  .nav,.skip,.site-foot,.next-read,.toc,.actions,.contact{display:none!important}
+  .nav,.skip,.site-foot,.next-read,.toc,.actions,.contact,.mailnote{display:none!important}
   .reveal{opacity:1!important}
   .doc{padding:0;max-width:none}
   .hero{padding:0 0 28px}.home section{padding:28px 0}.label{position:static}

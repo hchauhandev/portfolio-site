@@ -135,7 +135,8 @@ Use what exists before adding anything.
 | A concept the reader may not know | `aside.concept`: a 120 by 84 line drawing, a mono tag, the term, two plain sentences and a "Here" line. At most one per section, about three per page |
 | A pointer to a related page | An inline link on the words that name it, inside the sentence. No card or box |
 | The source code of a piece of work | `p.src` directly under the `meta` block: the label "Source code", then the GitHub mark and `owner/repository on GitHub` as the link. Once per page, never buried in a paragraph |
-| A link to another site | `target="_blank" rel="noopener"` on every link that leaves the site, so it opens in a new tab. Links between the site's own pages and `mailto:` links stay in the same tab |
+| A link to another site | `target="_blank" rel="noopener"` on every link that leaves the site, so it opens in a new tab. Links between the site's own pages stay in the same tab |
+| An email link | A plain `mailto:` link in the markup, nothing else. `site.js` adds the rest to every `mailto:` link: a click still opens the visitor's mail app, and it also copies the address and shows the `.mailnote` note with the address and an "Open in Gmail" link. A page cannot tell whether the visitor has a mail app, so it does both |
 | Scope and limits | `.limits` |
 | Technologies | `ul.tags` |
 | A link that moves on | `.go` |

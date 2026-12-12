@@ -99,6 +99,49 @@
     if (!reducedMotion) setInterval(() => { if (!paused && !document.hidden) show((current + 1) % items.length); }, 2800);
   }
 
+  // Email links. A page cannot tell whether the visitor has a mail app, so a click does both things:
+  // the mailto: link runs as usual, and the address is copied and shown in a note with a Gmail link
+  // for visitors whose computer opened nothing. Without JavaScript the link is a plain mailto:.
+  const mailLinks = document.querySelectorAll('a[href^="mailto:"]');
+  if (mailLinks.length) {
+    const NOTE_MS = 12000;
+    const el = (tag, props) => Object.assign(document.createElement(tag), props);
+    const note = el('div', { className: 'mailnote', hidden: true });
+    note.setAttribute('role', 'status');
+    const message = el('span');
+    const shown = el('span', { className: 'addr' });
+    const gmail = el('a', { textContent: 'Open in Gmail', target: '_blank', rel: 'noopener' });
+    const close = el('button', { type: 'button', textContent: '×', title: 'Close' });
+    close.setAttribute('aria-label', 'Close');
+    note.append(message, shown, gmail, close);
+    document.body.append(note);
+
+    let timer;
+    const hide = () => { clearTimeout(timer); note.hidden = true; };
+    const startTimer = () => { clearTimeout(timer); timer = setTimeout(hide, NOTE_MS); };
+    const copy = text => navigator.clipboard
+      ? navigator.clipboard.writeText(text).then(() => true, () => false)
+      : Promise.resolve(false);
+    const show = (address, copied) => {
+      message.textContent = copied ? 'Email address copied:' : 'My email address:';
+      shown.textContent = address;
+      gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address);
+      note.hidden = false;
+      startTimer();
+    };
+
+    // The click is not cancelled, so the browser still hands the link to the visitor's mail app.
+    mailLinks.forEach(link => link.addEventListener('click', async () => {
+      const address = decodeURIComponent(link.getAttribute('href').slice('mailto:'.length).split('?')[0]);
+      show(address, await copy(address));
+    }));
+    close.addEventListener('click', hide);
+    addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+    // The note stays while the pointer or the keyboard focus is on it.
+    ['mouseenter', 'focusin'].forEach(type => note.addEventListener(type, () => clearTimeout(timer)));
+    ['mouseleave', 'focusout'].forEach(type => note.addEventListener(type, startTimer));
+  }
+
   // Tenure like "3 yrs 5 mos", counted to the current month so it never goes stale.
   document.querySelectorAll('.tenure').forEach(el => {
     const [year, month] = el.dataset.from.split('-').map(Number), now = new Date();
