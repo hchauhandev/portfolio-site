@@ -2,7 +2,16 @@
 
 These are the rules the site is built on.
 Follow them when adding a page, a section or a component, so new work blends in with what is already there.
-The whole design lives in two files: `style.css` and `site.js`.
+The whole design lives in two files: `site/assets/css/style.css` and `site/assets/js/site.js`.
+
+## Folders
+
+- `site/` is what is published at hchauhan.me, exactly as it is. Nothing outside it is served.
+- `site/index.html` and `site/resume.html` are the two top-level pages. `site/404.html` is shown for any address that does not exist.
+- `site/case-studies/` holds one page per case study.
+- `site/assets/` holds everything the pages load, by type: `css/`, `js/`, `img/` and `pdf/`.
+- Links between pages and to assets are relative, so a page works wherever the site is served from. The one exception is `404.html`: it is shown for a missing address at any depth, so its links start with `/`.
+- `tools/check-links.js` checks every local link and anchor. The deploy runs it and stops if one is broken.
 
 ## Principles
 
@@ -99,8 +108,8 @@ Its rules live in `resume.css`, which only `resume.html` loads.
 - A role, project or school is an `.rs-row`: bold name on the left, date or stack in italics on the right.
 - A heading and its bullets sit in an `.rs-block`, which is never split across two pages.
 - Print is A4 with 36pt margins and the page number in the foot.
-- `Harsh_Singh_Chauhan_Resume.pdf` is the download. It is printed from `resume.html`, never edited by hand. Print it again after every change to the resume:
-  `chrome --headless=new --no-pdf-header-footer --virtual-time-budget=9000 --print-to-pdf=Harsh_Singh_Chauhan_Resume.pdf http://localhost:4173/resume.html`
+- `site/assets/pdf/Harsh_Singh_Chauhan_Resume.pdf` is the download. It is printed from `resume.html`, never edited by hand. Print it again after every change to the resume:
+  `chrome --headless=new --no-pdf-header-footer --virtual-time-budget=9000 --print-to-pdf=site/assets/pdf/Harsh_Singh_Chauhan_Resume.pdf http://localhost:4173/resume.html`
 
 All page types share the same navigation pill, the same footer and the same script.
 
@@ -156,7 +165,7 @@ The tile stays white in the dark theme, because logos are drawn for a white back
 Give every image an `alt` text.
 No screenshots of client systems.
 A screenshot of my own tool goes in `figure.fig.card` as an `img` inside a link to the full-size file, with a full `alt` text and a one-line `figcaption`.
-Images live in `img/<page>/`.
+Images live in `site/assets/img/<page>/`, and logos in `site/assets/img/logos/`.
 
 ## Diagrams
 
@@ -191,11 +200,12 @@ Images live in `img/<page>/`.
 
 ## Adding a page
 
-1. Copy the `<head>`, the navigation, the footer and the two script tags at the end of `<body>` from an existing page of the same type. The second tag is the GoatCounter visitor counter, and a page without it is not counted.
+1. Copy the `<head>`, the navigation, the footer and the two script tags at the end of `<body>` from an existing page of the same type. The second tag is the GoatCounter visitor counter, and a page without it is not counted. A case study goes in `site/case-studies/`, so copy from another case study: its links to shared files start with `../`.
 2. Use `article.doc` and open with `.back`, `.eyebrow`, `h1`, `.lead`, then `.meta`.
 3. Build the body from the components above. Add CSS only when nothing fits, and add it to `style.css`, never inline.
 4. Link the page from the home page, and add a "next" link from the neighbouring page.
-5. Check it at 1280px and 375px wide, in both themes: no console errors, no sideways scroll, anchors clear the navigation, images load.
+5. Run `node tools/check-links.js site` and fix anything it reports.
+6. Check it at 1280px and 375px wide, in both themes: no console errors, no sideways scroll, anchors clear the navigation, images load.
 
 ## Adding a component
 

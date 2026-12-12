@@ -9,38 +9,38 @@
 <meta property="og:title" content="Measuring what the user feels: designing a performance testing platform · Harsh Singh Chauhan">
 <meta property="og:description" content="How I approach an unfamiliar problem: map the layers before choosing tools, measure what the person feels, and distrust my own numbers.">
 <meta name="theme-color" content="#fbfbfd">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/css/style.css">
 <script>(function(d){d.className='js';var t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='dark'?'dark':'light'})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="index.html"><span class="avatar">HC</span><span class="who">Harsh Singh Chauhan</span></a>
+  <a class="brand" href="../index.html"><span class="avatar">HC</span><span class="who">Harsh Singh Chauhan</span></a>
   <nav aria-label="Sections"><ul class="menu" id="menu">
-    <li><a href="index.html#summary">Summary</a></li>
-    <li><a href="index.html#process">Process</a></li>
-    <li><a href="index.html#work" class="on">Case studies</a></li>
-    <li><a href="index.html#experience">Experience</a></li>
-    <li><a href="index.html#projects">Projects</a></li>
-    <li><a href="index.html#skills">Skills</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-    <li class="m-only"><a href="resume.html">Resume</a></li>
+    <li><a href="../index.html#summary">Summary</a></li>
+    <li><a href="../index.html#process">Process</a></li>
+    <li><a href="../index.html#work" class="on">Case studies</a></li>
+    <li><a href="../index.html#experience">Experience</a></li>
+    <li><a href="../index.html#projects">Projects</a></li>
+    <li><a href="../index.html#skills">Skills</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+    <li class="m-only"><a href="../resume.html">Resume</a></li>
   </ul></nav>
   <div class="nav-end">
     <button class="theme" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    <a class="cta" href="resume.html">Resume</a>
+    <a class="cta" href="../resume.html">Resume</a>
     <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
 <main id="main">
 <article class="doc">
-<a class="back" href="index.html#work">← Harsh Singh Chauhan</a>
+<a class="back" href="../index.html#work">← Harsh Singh Chauhan</a>
 <span class="eyebrow">Case study · Performance engineering</span>
 <h1>Measuring what the user feels: designing a performance testing platform</h1>
 <p class="lead">A server can finish its reply while the person is still waiting for the screen to fill with data. Load testing tools measure the reply. I built a platform on open-source tools that measures the wait: the time until each screen is usable, traced down to the SQL query. A new application joins through one configuration file and a short script per screen.</p>
@@ -138,7 +138,7 @@
     </table>
   </div>
   <figure class="card fig" style="margin-top:18px">
-    <a href="img/perf/architecture.svg"><img src="img/perf/architecture.svg" width="1400" height="800" loading="lazy" alt="The platform in three columns. Measure: the runner, with a project folder and a core, drives a headless Chromium browser and writes one results file per session. Application under test: any web application, drawn as a black box, with OpenTelemetry switched on in every service. Store and show: one Docker container with the OpenTelemetry Collector, Tempo and Prometheus, and Grafana with an overview, a developer view and trace exploration. The browser sends HTTPS requests with a trace id to the application, the application sends traces and metrics to the collector, and the runner sends its own telemetry there too. Dashed boxes are planned: slowdown detection, nightly sessions and a hosted Grafana."></a>
+    <a href="../assets/img/perf-platform/architecture.svg"><img src="../assets/img/perf-platform/architecture.svg" width="1400" height="800" loading="lazy" alt="The platform in three columns. Measure: the runner, with a project folder and a core, drives a headless Chromium browser and writes one results file per session. Application under test: any web application, drawn as a black box, with OpenTelemetry switched on in every service. Store and show: one Docker container with the OpenTelemetry Collector, Tempo and Prometheus, and Grafana with an overview, a developer view and trace exploration. The browser sends HTTPS requests with a trace id to the application, the application sends traces and metrics to the collector, and the runner sends its own telemetry there too. Dashed boxes are planned: slowdown detection, nightly sessions and a hosted Grafana."></a>
     <figcaption>The same platform in detail. The application is a black box; dashed boxes are planned.</figcaption>
   </figure>
   <p style="margin-top:1em">I chose OpenTelemetry over the cloud provider's monitoring because it is free and vendor-neutral: where the telemetry goes is a setting, not a rewrite. In the application it sits behind <b class="kw">one feature switch</b>, off by default.</p>
@@ -184,7 +184,7 @@
     <figcaption>The steps of one typical visit after the fix, as the developer view reports them.</figcaption>
   </figure>
   <figure class="card fig" style="margin-top:18px">
-    <a href="img/perf/developer-view-queries.png"><img src="img/perf/developer-view-queries.png" width="1456" height="410" loading="lazy" alt="A table from the developer view listing the queries behind one screen, with the slow-case time and the calls per run for each. One stored procedure takes 14.1 seconds, two others take 2.13 and 1.12 seconds, and the remaining five take 8 milliseconds or less."></a>
+    <a href="../assets/img/perf-platform/developer-view-queries.png"><img src="../assets/img/perf-platform/developer-view-queries.png" width="1456" height="410" loading="lazy" alt="A table from the developer view listing the queries behind one screen, with the slow-case time and the calls per run for each. One stored procedure takes 14.1 seconds, two others take 2.13 and 1.12 seconds, and the remaining five take 8 milliseconds or less."></a>
     <figcaption>The developer view for one screen before the fix: one stored procedure dominates the wait. Query names are replaced with plain descriptions.</figcaption>
   </figure>
 </section>
@@ -211,7 +211,7 @@ journeys:
   <div class="sh"><span class="no">The result</span><h2>From "it feels slow" to evidence</h2></div>
   <p>The first real use was a before-and-after measurement of an optimisation on the hosted test environment: five screens, with sessions before <a href="slow-screens.html#twin">the fix</a> and a session after it, and the same statistic on both sides. The hosted services sent their telemetry to the collector on my laptop through a secure tunnel. A colleague deployed the traced build.</p>
   <figure class="card fig">
-    <a href="img/perf/overview-per-screen.png"><img src="img/perf/overview-per-screen.png" width="1930" height="416" loading="lazy" alt="A panel from the overview dashboard showing the slow-case time until usable for five screens, before and after the fix. In seconds: 55.5 to 9.1, 18.5 to 9.0, 18.0 to 7.6, 16.8 to 6.4 and 11.5 to 9.1."></a>
+    <a href="../assets/img/perf-platform/overview-per-screen.png"><img src="../assets/img/perf-platform/overview-per-screen.png" width="1930" height="416" loading="lazy" alt="A panel from the overview dashboard showing the slow-case time until usable for five screens, before and after the fix. In seconds: 55.5 to 9.1, 18.5 to 9.0, 18.0 to 7.6, 16.8 to 6.4 and 11.5 to 9.1."></a>
     <figcaption>The overview dashboard: slow-case (p95) wait per screen, before (red) and after (green).</figcaption>
   </figure>
   <p style="margin-top:1em">In the slow case, the five screens together needed <b class="kw">66% less waiting</b> after the fix, and every one of them was faster, by between 21% and 84%. Failed visits went from 16 to none.</p>
@@ -227,7 +227,7 @@ journeys:
   <div class="limits"><b>Trade-offs and what is next.</b> This version measures speed for one user, the question I had. Linking by time window only holds when nothing else is running, so there is no load testing yet. That is next, and the linking will change for it. It still runs from a laptop, and the bundled stores are for development and testing, not production.</div>
 </section>
 
-<nav class="next-read" aria-label="More case studies"><a class="back" href="index.html#work">← Back to the homepage</a><a class="back" href="redesign-workflow.html">Next: a Claude Code plugin with a test gate →</a></nav>
+<nav class="next-read" aria-label="More case studies"><a class="back" href="../index.html#work">← Back to the homepage</a><a class="back" href="redesign-workflow.html">Next: a Claude Code plugin with a test gate →</a></nav>
 </article>
 </main>
 
@@ -242,7 +242,7 @@ journeys:
   <span id="self-perf"></span>
 </footer>
 
-<script src="site.js"></script>
+<script src="../assets/js/site.js"></script>
 <script data-goatcounter="https://hchauhan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

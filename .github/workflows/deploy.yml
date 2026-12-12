@@ -24,24 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Everything in the repository is the site, except tooling, notes and drafts.
-      - name: Collect the site files
-        run: rsync -a --exclude='.*' --exclude='*.md' --exclude='samples' ./ _site/
-
-      # Stop the deploy if a page points at a local file that was not collected.
-      # Addresses on other hosts are skipped: those with a scheme, and those starting with "//".
+      # Stop the deploy if a page points at a local file or anchor that does not exist.
       - name: Check local links
-        working-directory: _site
-        run: |
-          missing=0
-          for f in $(grep -oh '\(href\|src\)="[^"#:?]*"' *.html | sed 's/.*="//; s/"$//' | grep -v '^//' | sort -u); do
-            [ -e "$f" ] || { echo "Missing: $f"; missing=1; }
-          done
-          exit $missing
+        run: node tools/check-links.js site
 
+      # The site folder is published as it is. Nothing outside it is served.
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: site
 
       - id: deployment
         uses: actions/deploy-pages@v5
