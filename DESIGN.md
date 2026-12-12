@@ -119,6 +119,10 @@ Use what exists before adding anything.
 | A comparison | `.tbl` inside `.card > .tbl-wrap` |
 | A before and after measurement | `.card.bars`: grey is before, accent is after |
 | A side remark | `.aside`: at most one per section |
+| A concept the reader may not know | `aside.concept`: a 120 by 84 line drawing, a mono tag, the term, two plain sentences and a "Here" line. At most one per section, about three per page |
+| A pointer to a related page | An inline link on the words that name it, inside the sentence. No card or box |
+| The source code of a piece of work | `p.src` directly under the `meta` block: the label "Source code", then the GitHub mark and `owner/repository on GitHub` as the link. Once per page, never buried in a paragraph |
+| A link to another site | `target="_blank" rel="noopener"` on every link that leaves the site, so it opens in a new tab. Links between the site's own pages and `mailto:` links stay in the same tab |
 | Scope and limits | `.limits` |
 | Technologies | `ul.tags` |
 | A link that moves on | `.go` |
