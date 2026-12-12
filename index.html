@@ -48,8 +48,8 @@
     <div class="actions">
       <a class="btn primary" href="mailto:harshchauhan.go@gmail.com">Email me</a>
       <a class="btn" href="resume.html">Resume</a>
-      <a class="btn" href="https://www.linkedin.com/in/harshschauhan/">LinkedIn</a>
-      <a class="btn" href="https://github.com/hchauhandev">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/harshschauhan/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/hchauhandev" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
   <dl class="facts">
@@ -64,14 +64,14 @@
 <section id="summary">
   <h2 class="label"><span class="no">01</span>Summary</h2>
   <div>
-    <p class="statement">Java is my core stack. .NET is what I deliver on today.</p>
+    <p class="statement">Java is the stack I know in depth. .NET is what I deliver on today.</p>
     <p>Software engineer with <b class="kw">about four years of experience</b> across quality assurance, backend and full-stack development. <b class="kw">Java</b> and <b class="kw">Spring Boot</b> are my core stack: three years building <b class="kw">integration pipelines</b>, <b class="kw">scheduled jobs</b>, report delivery and data validation on <b class="kw">Hibernate</b> and <b class="kw">PostgreSQL</b>.</p>
-    <p>Since July 2026 I also deliver full-stack features on <b class="kw">.NET</b> (ASP.NET Core, Blazor Server, Azure SQL) for a public-sector facilities planning platform: a reporting module, <b class="kw">query optimisation</b>, a <b class="kw">performance testing platform</b> and a UI modernisation workflow.</p>
+    <p>Since July 2026 I also deliver full-stack features on <b class="kw">.NET</b> (ASP.NET Core, Blazor Server, Azure SQL) for a public-sector facilities planning platform: <a href="sustainability-module.html">a reporting module</a>, <a href="slow-screens.html">query optimisation</a>, <a href="perf-platform.html">a performance testing platform</a> and <a href="redesign-workflow.html">a Claude Code plugin for UI modernisation</a>. On both stacks I work the same way: settle the requirement first, plan the work in clear pieces, and coordinate it across colleagues and teams.</p>
     <div class="areas">
       <div><h3>Backend engineering</h3><p>Java, Spring Boot and Hibernate; C#, ASP.NET Core and EF Core. Integration pipelines, scheduled processing and service design.</p><a class="go" href="#experience">Experience</a></div>
-      <div><h3>Performance engineering and observability</h3><p>Browser-level benchmarking, distributed tracing with OpenTelemetry, and stored procedure and query optimisation.</p><a class="go" href="slow-screens.html">Case study</a></div>
+      <div><h3>Performance engineering and observability</h3><p><a href="perf-platform.html">Browser-level benchmarking and distributed tracing with OpenTelemetry</a>, and stored procedure and query optimisation.</p><a class="go" href="slow-screens.html">Case study</a></div>
       <div><h3>Requirements analysis and solution design</h3><p>Turning a loosely specified requirement into functional requirements, design decisions with trade-offs, and acceptance criteria.</p><a class="go" href="sustainability-module.html">Case study</a></div>
-      <div><h3>Technical documentation</h3><p>Architecture documentation in the C4 model, interface specifications, runbooks, decision records and handover guides.</p><a class="go" href="#writing">Documents</a></div>
+      <div><h3>Technical documentation</h3><p>Architecture documentation in the C4 model, interface specifications, runbooks, decision records and handover guides.</p><a class="go" href="#experience">Experience</a></div>
     </div>
   </div>
 </section>
@@ -82,10 +82,10 @@
     <p class="statement">The delivery lifecycle I follow for any feature that arrives without a settled specification.</p>
     <ol class="stepper" id="stepper">
       <li><button type="button"><span class="node">01</span><span class="name">Requirements alignment</span></button><p>Confirm scope, assumptions and acceptance criteria with the stakeholder before any design work.</p></li>
-      <li><button type="button"><span class="node">02</span><span class="name">Technical discovery</span></button><p>Research the domain and the technical options, and run a feasibility spike where the risk is unclear.</p></li>
+      <li><button type="button"><span class="node">02</span><span class="name">Technical discovery</span></button><p>Research the domain and the technical options, and run a <a href="sustainability-module.html#ahead">feasibility spike</a> where the risk is unclear.</p></li>
       <li><button type="button"><span class="node">03</span><span class="name">Trade-off analysis</span></button><p>Evaluate the options against constraints and non-functional requirements, and fix the design rules.</p></li>
-      <li><button type="button"><span class="node">04</span><span class="name">Implementation planning</span></button><p>Break the work into increments with dependencies, risks and a rollback path.</p></li>
-      <li><button type="button"><span class="node">05</span><span class="name">Implementation</span></button><p>Deliver in small, reviewable increments behind feature flags.</p></li>
+      <li><button type="button"><span class="node">04</span><span class="name">Implementation planning</span></button><p>Break the work into increments with dependencies, risks and a <a href="slow-screens.html#twin">rollback path</a>.</p></li>
+      <li><button type="button"><span class="node">05</span><span class="name">Implementation</span></button><p>Deliver in <a href="redesign-workflow.html">small, reviewable increments</a> behind feature flags.</p></li>
       <li><button type="button"><span class="node">06</span><span class="name">Verification and validation</span></button><p>Unit, regression and acceptance testing against the agreed criteria.</p></li>
     </ol>
     <div class="stepdetail" id="stepdetail" hidden><b></b><span></span></div>
@@ -96,7 +96,7 @@
 <section id="work">
   <h2 class="label"><span class="no">03</span>Case studies</h2>
   <div>
-    <p class="intro">Four pieces of client work, each a five to seven minute read.</p>
+    <p class="intro">Three pieces of client work, and one project of my own that grew out of it. Each is a five to seven minute read.</p>
     <ol class="cases">
       <li><a class="row" href="sustainability-module.html">
         <span class="n">01</span>
@@ -117,14 +117,14 @@
         <span class="n">02</span>
         <div>
           <span class="cat">Performance engineering</span>
-          <h3>Query optimisation: median load time down 53% on five screens</h3>
-          <p class="what">Space inventory screens on a legacy data path</p>
+          <h3>Query optimisation on shared database objects: add, prove equal, fall back</h3>
+          <p class="what">Five data-entry screens of a facilities planning platform</p>
           <dl class="rows">
-            <dt>Problem</dt><dd>Server monitoring reported a 0.35 s response while users waited 10 to 25 s for the screen to become usable, and one tab hit the query timeout.</dd>
-            <dt>Approach</dt><dd>Browser-level measurement, <b class="kw">root cause analysis</b> with one hypothesis tested at a time, then single-district <b class="kw">stored procedures</b> added alongside the originals with a fallback path.</dd>
-            <dt>Outcome</dt><dd class="res">Median (p50) load time <span class="num">15.9 s → 7.5 s</span>, p95 <span class="num">24.1 s → 8.3 s</span>, failed loads <span class="num">16 → 0</span>, and zero row differences between old and new procedures across 135,032 rows.</dd>
+            <dt>Problem</dt><dd>Five screens were slow to become usable and one timed out, while the server's first response looked healthy. The slow queries were shared with reports, so they could not simply be edited.</dd>
+            <dt>Approach</dt><dd>Measured each screen until usable, separated CPU time from wait, and named four causes. Each slow <b class="kw">stored procedure</b> got a single-district twin, proved equal to the original, with a fallback path.</dd>
+            <dt>Outcome</dt><dd class="res">On a hosted test environment, typical (p50) load time fell by 53% and slow-case (p95) time by 66%. Failed loads went from 16 to none, with zero row differences between old and new procedures.</dd>
           </dl>
-          <ul class="tags"><li>.NET&nbsp;10</li><li>Azure SQL</li><li>Stored procedures</li><li>Blazor Server</li></ul>
+          <ul class="tags"><li>Azure SQL</li><li>T-SQL</li><li>Stored procedures</li><li>Blazor Server</li></ul>
         </div>
         <span class="arrow" aria-hidden="true">→</span>
       </a></li>
@@ -137,7 +137,7 @@
           <dl class="rows">
             <dt>Problem</dt><dd>Load testing tools time the server's reply. On many web applications the data arrives after that reply, so a screen can test as fast while a person is still waiting.</dd>
             <dt>Approach</dt><dd>Researched the existing tools first, then combined open-source parts: a <b class="kw">Playwright</b> runner that times each screen until it is usable, <b class="kw">OpenTelemetry</b> traces down to the SQL query, and Tempo, Prometheus and Grafana in one Docker container.</dd>
-            <dt>Outcome</dt><dd class="res">On a hosted test environment the slow-case (p95) wait across five screens fell by <span class="num">66%</span>, and failed visits from <span class="num">16 to 0</span>. A second application has since joined through configuration.</dd>
+            <dt>Outcome</dt><dd class="res">On a hosted test environment the slow-case (p95) wait across five screens fell by <span class="num">66%</span>, and failed visits from <span class="num">16 to 0</span>.</dd>
           </dl>
           <ul class="tags"><li>Playwright</li><li>OpenTelemetry</li><li>Prometheus</li><li>Grafana</li><li>Docker</li></ul>
         </div>
@@ -147,12 +147,12 @@
         <span class="n">04</span>
         <div>
           <span class="cat">AI engineering</span>
-          <h3>Agentic UI modernisation workflow with an independent test gate</h3>
-          <p class="what">Redesigning a legacy UI module by module</p>
+          <h3>A Claude Code plugin with an independent test gate: from reviewing every change to reviewing a module once</h3>
+          <p class="what">A plugin that plans, builds, tests and ships UI work</p>
           <dl class="rows">
-            <dt>Problem</dt><dd>In an AI-assisted redesign of a legacy application, manual review of every increment had become the bottleneck.</dd>
-            <dt>Approach</dt><dd>A <b class="kw">Claude Code plugin</b> builds each slice in an isolated environment. An <b class="kw">independent, read-only test agent</b> validates it against the plan, the design frame and the legacy screen before commit.</dd>
-            <dt>Outcome</dt><dd class="res"><span class="num">62</span> slices delivered. <span class="num">47</span> went through the test gate in 73 rounds, and <span class="num">33</span> defects were caught before commit.</dd>
+            <dt>Problem</dt><dd>Claude Code wrote the changes of a UI redesign, and every change waited for my review.</dd>
+            <dt>Approach</dt><dd>A <b class="kw">Claude Code plugin</b> plans a module and builds it in small slices in its own copy of the application. An <b class="kw">independent, read-only test agent</b> must pass each slice before it is committed.</dd>
+            <dt>Outcome</dt><dd class="res"><span class="num">57%</span> of tested slices passed first time and all passed in the end. <span class="num">33</span> defects were stopped before commit.</dd>
           </dl>
           <ul class="tags"><li>Claude Code</li><li>Agent workflows</li><li>Feature flags</li><li>Figma</li></ul>
         </div>
@@ -162,38 +162,8 @@
   </div>
 </section>
 
-<section id="other" data-nav="#work">
-  <h2 class="label"><span class="no">04</span>Additional contributions</h2>
-  <div>
-    <p class="intro">Smaller pieces of work from the same engagement, July to November 2026.</p>
-    <div class="areas">
-      <div><h3>Post-upgrade regression fixes</h3><p>In my first weeks on the .NET codebase I took three post-upgrade regressions from report to fix: validation rules across 44 validators, culture-dependent date parsing, and saves to tables with database triggers. A senior engineer reused my database fix the next day.</p></div>
-      <div><h3>Input validation regression</h3><p>Shared number and money inputs stopped reverting bad entries, visible only on the second bad entry. I raised it, caught that the first fix restored the wrong value, and verified the final fix against the legacy site over 6 test rounds.</p></div>
-      <div><h3>Legacy defect diagnosis</h3><p>During regression testing I diagnosed four long-standing defects, including a duplicate-key failure in a nightly job caused by a wrong year label. The fixes were not mine to decide; a senior developer later fixed that one.</p></div>
-      <div><h3>Approval audit trail behind a feature flag</h3><p>An audit trail for change requests: a data change, a migration, stamping in the approval step and two list columns. I cut it to the ticket's scope and gated it behind a feature flag I specified.</p></div>
-      <div><h3>Data migration verification</h3><p>Support work: I tested a flagged data change on a shared database end to end. Backup, a backfill of 1,215 of 3,520 rows that matched the predicted count, rerun, rollback and re-apply, with six gaps reported back.</p></div>
-      <div><h3>Commit-message hook and history rewrite analysis</h3><p>I set up a machine-wide commit-message hook that keeps each repository's own hooks working. Before anyone decided on a history clean-up, I mapped all 219 commits on a private copy. The real repository was not touched.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="writing" data-nav="#work">
-  <h2 class="label"><span class="no">05</span>Technical documentation</h2>
-  <div>
-    <p class="intro">Documents produced during this work, and the audience for each.</p>
-    <ul class="doclist ruled">
-      <li><b>Product knowledge base</b><span class="len">53 pages · 73 images</span><span class="for">For developers, testers and support. Architecture in the C4 model, the data model, a page per business module, an interface spec for about 600 endpoints and 13 event messages, runbooks and decision records. All pages are still marked draft and await senior review.</span></li>
-      <li><b>Private engineering register</b><span class="len">internal only</span><span class="for">For the team. Open questions, known defects, risks and security findings, kept apart so the client-facing pages describe the product as it is.</span></li>
-      <li><b>Module handover guide</b><span class="len">30 pages</span><span class="for">For whoever continues the sustainability module. What was asked, what was built, each decision with its reason, where the code lives, and the gaps a presenter should not claim.</span></li>
-      <li><b>Business analysis and solution plan</b><span class="len">proposal for review</span><span class="for">For the business. Each item traced from actor to pain point to rule to screen to acceptance scenario, with observed facts labelled apart from my hypotheses.</span></li>
-      <li><b>Optimisation write-up and rollout runbook</b><span class="len">client-readable</span><span class="for">For engineers and release managers. The four causes, each fix with its measurement, and the steps to roll the new procedures out and back.</span></li>
-      <li><b>Design rules for the AI workflow</b><span class="len">477 lines</span><span class="for">For the AI assistant and my teammates. Every pattern my reviews found became a rule, so the next slice follows it.</span></li>
-    </ul>
-  </div>
-</section>
-
 <section id="experience">
-  <h2 class="label"><span class="no">06</span>Experience</h2>
+  <h2 class="label"><span class="no">04</span>Experience</h2>
   <div>
     <p class="intro">Roles, products and responsibilities.</p>
     <ul class="roles">
@@ -210,11 +180,11 @@
             <h4>Facilities planning platform <span class="cat">.NET</span></h4>
             <p class="what">Planning, funding and inventory platform for a public college system</p>
             <ul class="pts">
-              <li><b>Owned a new sustainability reporting module.</b> From a requirements workbook to a working prototype in two weeks. I planned the work, delegated it and built most of it. <a href="sustainability-module.html">Case study</a></li>
+              <li><b>Owned a new sustainability reporting module.</b> From a requirements workbook to a working prototype in two weeks, as the sole developer. <a href="sustainability-module.html">Case study</a></li>
               <li><b>Reduced median load time on five screens by 53%.</b> From <span class="num">15.9 s to 7.5 s</span>, with failed loads from 16 to 0, using six new stored procedures verified row for row against the originals. <a href="slow-screens.html">Case study</a></li>
-              <li><b>Built the performance testing platform.</b> Real-browser timing with distributed tracing down to the SQL, piloted on this product and built so other .NET applications can reuse it. <a href="perf-platform.html">Case study</a></li>
-              <li><b>Built the agentic workflow behind the UI redesign.</b> A Claude Code plugin that rebuilds screens in small slices, with an independent test agent gating every commit. <a href="redesign-workflow.html">Case study</a></li>
-              <li><b>Wrote the product knowledge base.</b> 53 pages derived from the codebase, with a separate register for open questions and risks.</li>
+              <li><b>Built the performance testing platform.</b> Real-browser timing with distributed tracing down to the SQL, piloted on this product and built so other .NET applications can reuse it. <a href="perf-platform.html">Case study</a> · <a href="https://github.com/hchauhandev/perf-testing-platform" target="_blank" rel="noopener">Source code</a></li>
+              <li><b>Built the agentic workflow behind the UI redesign.</b> A Claude Code plugin that rebuilds screens in small slices, with an independent test agent gating every commit. <a href="redesign-workflow.html">Case study</a> · <a href="https://github.com/hchauhandev/redesign-claude-plugin" target="_blank" rel="noopener">Source code</a></li>
+              <li><b>Wrote the product knowledge base.</b> 53 pages derived from the codebase: architecture in the C4 model, the data model, interface specifications, runbooks and decision records, with a separate register for open questions and risks.</li>
             </ul>
             <ul class="tags"><li>.NET&nbsp;10</li><li>Blazor Server</li><li>SQL Server</li><li>Azure</li><li>Claude Code</li></ul>
           </div>
@@ -249,11 +219,11 @@
             <div><h3>Quality Assurance Engineer</h3><div class="at">Unicommerce eSolutions · Gurgaon, India</div></div>
           </div>
           <ul class="pts">
-            <li>Tested APIs and integrations across <span class="num">50+ services</span> with Postman, SOAP and Selenium.</li>
+            <li>Tested APIs and integrations across <span class="num">50+ services</span> with Postman and SOAP.</li>
             <li>Automated API checks and test data in Python, and used the scripts to measure latency and find bottlenecks.</li>
             <li>Wrote regression suites in JUnit.</li>
           </ul>
-          <ul class="tags"><li>Postman</li><li>Selenium</li><li>Python</li><li>JUnit</li></ul>
+          <ul class="tags"><li>Postman</li><li>Python</li><li>JUnit</li></ul>
         </div>
       </li>
     </ul>
@@ -261,48 +231,22 @@
 </section>
 
 <section id="projects">
-  <h2 class="label"><span class="no">07</span>Projects</h2>
+  <h2 class="label"><span class="no">05</span>Projects</h2>
   <div>
-    <p class="intro">Personal projects, built outside client work.</p>
+    <p class="intro">A personal project, built outside client work.</p>
     <ol class="cases">
       <li><div class="row">
         <span class="n">01</span>
         <div>
           <span class="cat">Java</span>
           <h3>E-commerce services</h3>
-          <p class="what">Two Spring Boot services on AWS</p>
+          <p class="what">Two Spring Boot services on AWS, with sign-in built into the user service</p>
           <dl class="rows">
             <dt>Problem</dt><dd>The product API hit the database on every call.</dd>
-            <dt>What I built</dt><dd>User and product services on Elastic Beanstalk with RDS, and a Redis cache in front of the product API.</dd>
+            <dt>What I built</dt><dd>User and product services on Elastic Beanstalk with RDS, and a Redis cache in front of the product API. The user service is also the OAuth2 authorization server: it issues JWT access tokens through the authorization code flow, and the product service accepts them as a resource server.</dd>
             <dt>Result</dt><dd class="res">Repeated reads dropped from roughly <span class="num">300-400 ms to 40-50 ms</span> in manual testing.</dd>
           </dl>
-          <div class="foot"><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Redis</li><li>AWS</li></ul><a class="go" href="https://github.com/hchauhandev">GitHub</a></div>
-        </div>
-      </div></li>
-      <li><div class="row">
-        <span class="n">02</span>
-        <div>
-          <span class="cat">Python</span>
-          <h3>Auth service</h3>
-          <p class="what">A sign-up API built around the ways real sign-up flows fail</p>
-          <dl class="rows">
-            <dt>Problem</dt><dd>Sign-up flows face blocking password hashes, duplicate-account races, and responses that leak which emails exist.</dd>
-            <dt>What I built</dt><dd>Argon2id hashing moved off the event loop, a unique constraint with error handling instead of check-then-insert, and a 202 response either way.</dd>
-          </dl>
-          <div class="foot"><ul class="tags"><li>Python</li><li>FastAPI</li><li>async SQLAlchemy</li><li>PostgreSQL</li></ul></div>
-        </div>
-      </div></li>
-      <li><div class="row">
-        <span class="n">03</span>
-        <div>
-          <span class="cat">Full-stack</span>
-          <h3>Momentum</h3>
-          <p class="what">Habit and goals tracker that syncs across devices</p>
-          <dl class="rows">
-            <dt>Problem</dt><dd>Two devices editing the same data could overwrite each other.</dd>
-            <dt>What I built</dt><dd>I designed the architecture and drove the build through an AI-assisted workflow. Saves use optimistic concurrency control (version-based compare-and-swap), and the losing client reconciles.</dd>
-          </dl>
-          <div class="foot"><ul class="tags"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li></ul><a class="go" href="https://github.com/hchauhandev/Momentum">GitHub</a></div>
+          <div class="foot"><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>OAuth2</li><li>Redis</li><li>AWS</li></ul><span><a class="go" href="https://github.com/hchauhandev/ecom-userService" target="_blank" rel="noopener">User service</a> <a class="go" href="https://github.com/hchauhandev/ecom-productService" target="_blank" rel="noopener">Product service</a></span></div>
         </div>
       </div></li>
     </ol>
@@ -310,15 +254,15 @@
 </section>
 
 <section id="skills">
-  <h2 class="label"><span class="no">08</span>Skills and education</h2>
+  <h2 class="label"><span class="no">06</span>Skills and education</h2>
   <div>
     <p class="intro">Technologies used on the work above.</p>
     <dl class="skills">
       <div><dt>Backend</dt><dd>Java, Spring Boot, Hibernate, C#&nbsp;/&nbsp;.NET&nbsp;10, ASP.NET Core, EF Core, Python, FastAPI</dd></div>
       <div><dt>Data</dt><dd>PostgreSQL, SQL Server, Azure SQL, stored procedures, Redis</dd></div>
       <div><dt>Frontend</dt><dd>Blazor Server, Razor Pages, React, TypeScript</dd></div>
-      <div><dt>Observability and testing</dt><dd>OpenTelemetry, Grafana, Playwright, NUnit, JUnit, Selenium, Postman</dd></div>
-      <div><dt>AI tooling</dt><dd>Claude Code plugins, agent workflows, Figma-to-code</dd></div>
+      <div><dt>Observability and testing</dt><dd>OpenTelemetry, Grafana, Playwright, JUnit, Postman</dd></div>
+      <div><dt>AI tooling</dt><dd>Claude, Codex, agent workflows and plugins, Figma-to-code</dd></div>
       <div><dt>Cloud</dt><dd>Azure, AWS Elastic Beanstalk, AWS RDS, Docker</dd></div>
     </dl>
     <div class="edu">
@@ -343,7 +287,7 @@
   <div class="actions">
     <a class="btn primary" href="mailto:harshchauhan.go@gmail.com">Email me</a>
     <a class="btn" href="resume.html">Resume</a>
-    <a class="btn" href="https://github.com/hchauhandev">GitHub</a>
+    <a class="btn" href="https://github.com/hchauhandev" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div>
 
@@ -352,9 +296,9 @@
 <footer class="site-foot">
   <span>Harsh Singh Chauhan</span>
   <ul class="links">
-    <li><a href="https://github.com/hchauhandev" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
-    <li><a href="https://www.linkedin.com/in/harshschauhan/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
-    <li><a href="https://leetcode.com/u/Harsh-541/" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 17l-3.5 3.5a3.5 3.5 0 0 1-5 0L4 17a3.5 3.5 0 0 1 0-5l7-7M9 14h11M14 2L8.5 7.5"/></svg></a></li>
+    <li><a href="https://github.com/hchauhandev" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/harshschauhan/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+    <li><a href="https://leetcode.com/u/Harsh-541/" aria-label="LeetCode" title="LeetCode" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 17l-3.5 3.5a3.5 3.5 0 0 1-5 0L4 17a3.5 3.5 0 0 1 0-5l7-7M9 14h11M14 2L8.5 7.5"/></svg></a></li>
     <li><a href="mailto:harshchauhan.go@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></a></li>
   </ul>
   <span id="self-perf"></span>

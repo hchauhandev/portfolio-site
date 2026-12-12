@@ -87,7 +87,8 @@
       });
       stepper.style.setProperty('--p', index / (items.length - 1));
       title.textContent = items[index].querySelector('.name').textContent;
-      text.textContent = items[index].querySelector('p').textContent;
+      // innerHTML, not textContent: a step may link to the case study that shows it
+      text.innerHTML = items[index].querySelector('p').innerHTML;
     };
     items.forEach((item, n) => item.querySelector('button').addEventListener('click', () => show(n)));
     const box = stepper.parentElement;
