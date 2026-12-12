@@ -9,8 +9,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="resume.css">
 <script>(function(d){d.className='js';var t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='dark'?'dark':'light'})(document.documentElement)</script>
 </head>
 <body>
@@ -35,73 +37,133 @@
   </div>
 </header>
 
-<main id="main">
-<article class="doc cv">
-<a class="back" href="index.html">← Portfolio</a>
-
-<div class="cv-head">
-  <div>
-    <h1>Harsh Singh Chauhan</h1>
-    <p class="role">Software Engineer · Java and .NET</p>
+<main id="main" class="resume">
+<div class="rs-bar">
+  <a class="back" href="index.html">← Portfolio</a>
+  <div class="btns">
+    <a class="btn primary" href="Harsh_Singh_Chauhan_Resume.pdf" download>Download PDF</a>
+    <button class="btn" type="button" onclick="window.print()">Print</button>
   </div>
-  <ul class="cv-contact">
-    <li>Gurgaon, India</li>
-    <li><a href="mailto:harshchauhan.go@gmail.com">harshchauhan.go@gmail.com</a></li>
-    <li><a href="https://www.linkedin.com/in/harshschauhan/">linkedin.com/in/harshschauhan</a></li>
-    <li><a href="https://github.com/hchauhandev">github.com/hchauhandev</a></li>
-  </ul>
 </div>
-<div class="btns"><button class="btn primary" type="button" onclick="window.print()">Print or save as PDF</button></div>
 
-<h2>Summary</h2>
-<p>Software engineer with about four years of experience across quality assurance, backend and full-stack development. Core stack: <b>Java</b>, <b>Spring Boot</b>, <b>Hibernate</b> and <b>PostgreSQL</b> (three years); full-stack <b>.NET</b> (ASP.NET Core, Blazor Server, Azure SQL) since July 2026. I work across the SDLC: requirements analysis, solution design, incremental implementation, verification and technical documentation.</p>
+<article class="sheet">
+<header class="rs-head">
+  <h1>Harsh Singh Chauhan</h1>
+  <div class="rs-contact">
+    <span class="who"><b>SOFTWARE ENGINEER</b> | Gurgaon, India</span>
+    <a href="mailto:harshchauhan.go@gmail.com">Email: harshchauhan.go@gmail.com</a>
+    <a href="tel:+916394880264">Mobile: +91-6394880264</a>
+    <a href="https://www.linkedin.com/in/harshschauhan/">LinkedIn: linkedin.com/in/harshschauhan</a>
+    <a href="https://github.com/hchauhandev">GitHub: github.com/hchauhandev</a>
+    <a href="https://leetcode.com/u/Harsh-541/">LeetCode: leetcode.com/u/Harsh-541/</a>
+  </div>
+</header>
 
-<h2>Experience</h2>
-<div class="cv-job"><b>Software Engineer · 909 Technologies</b><span>Jul 2023 - Present · Gurgaon</span></div>
-<p class="sub">Facilities planning platform for a public college system (.NET 10, Blazor Server, Azure SQL)</p>
-<ul class="pts">
-  <li>Owned a <b>sustainability reporting module</b> from a ten-sheet requirements workbook to a working prototype in two weeks: 8 report pages, 55 input questions, 43 calculated fields, a five-status review workflow and 83 unit tests. Managed the work and built most of it, with one colleague assisting.</li>
-  <li>Reduced <b>median load time</b> on five screens by <b>53%</b> (15.9 s → 7.5 s; p95 24.1 s → 8.3 s) and failed loads from 16 to 0, using six new stored procedures verified row for row against the originals across 135,032 rows.</li>
-  <li>Designed a <b>performance testing platform</b> (Playwright, OpenTelemetry, Grafana) that measures time to interactive in a real browser and correlates each run with distributed traces down to the SQL; 1,533 runs timed over 51 sessions.</li>
-  <li>Built an <b>agentic UI modernisation workflow</b> (Claude Code plugin) in which an independent test agent gates every commit: 62 slices delivered, 33 defects caught before commit.</li>
-  <li>Wrote a 53-page <b>product knowledge base</b> derived from the codebase: C4 architecture, data model, interface specifications, runbooks and decision records.</li>
-</ul>
-<p class="sub">University curriculum and clinical placement platforms (Java, Spring Boot, PostgreSQL)</p>
-<ul class="pts">
-  <li>Built a <b>config-driven integration pipeline</b> that pulls records from a client's API, maps fields with rules stored in the database, validates and loads them, so a mapping change is a data change and not a deploy.</li>
-  <li>Built scheduled report delivery to client servers over SFTP and a validation gate that stops bad data before publishing.</li>
-  <li>Added server-side pagination and load-on-demand tabs to a screen that loaded every record at once.</li>
-</ul>
+<section>
+  <h2>Summary</h2>
+  <p class="rs-ind">Software engineer with nearly <b>4 years</b> of experience. <b>Java and Spring Boot</b> are the stack I know in depth, and <b>C#/.NET</b> is what I deliver on today. I understand the problem first, weigh the options and their trade-offs, then deliver in small, tested increments. Started in QA, so testing comes first. I plan the work ahead, split it into clear pieces, and coordinate it across colleagues and teams.</p>
+</section>
 
-<div class="cv-job"><b>Quality Assurance Engineer · Unicommerce eSolutions</b><span>Jan 2023 - Jun 2023 · Gurgaon</span></div>
-<ul class="pts">
-  <li>Tested APIs and integrations across 50+ services with Postman, SOAP and Selenium.</li>
-  <li>Automated API checks and test data in Python, and wrote regression suites in JUnit.</li>
-</ul>
+<section>
+  <h2>Technical Skills</h2>
+  <div class="rs-skills">
+    <p><b>Languages:</b> Java, C#, SQL, Python, TypeScript</p>
+    <p><b>Backend:</b> Spring Boot, Hibernate/JPA, ASP.NET Core, EF Core, Blazor Server, FastAPI, REST APIs</p>
+    <p><b>Databases:</b> PostgreSQL, SQL Server, stored procedures, Redis</p>
+    <p><b>Testing &amp; Observability:</b> JUnit, Playwright, Postman, OpenTelemetry, Grafana</p>
+    <p><b>Cloud:</b> Azure, AWS (Elastic Beanstalk, RDS), Docker</p>
+    <p><b>AI-Assisted Development:</b> Claude Code (custom plugins, skills, MCP), GitHub Copilot, Codex</p>
+  </div>
+</section>
 
-<h2>Skills</h2>
-<dl class="cv-skills">
-  <dt>Backend</dt><dd>Java, Spring Boot, Hibernate, C#, .NET 10, ASP.NET Core, EF Core, Python, FastAPI</dd>
-  <dt>Data</dt><dd>PostgreSQL, SQL Server, Azure SQL, stored procedures, Redis</dd>
-  <dt>Frontend</dt><dd>Blazor Server, Razor Pages, React, TypeScript</dd>
-  <dt>Quality</dt><dd>OpenTelemetry, Grafana, Playwright, NUnit, JUnit, Selenium, Postman</dd>
-  <dt>Tooling</dt><dd>Azure, AWS, Docker, Claude Code plugins and agent workflows</dd>
-</dl>
+<section>
+  <h2>Experience</h2>
+  <div class="rs-row"><b class="lg">Software Engineer (Backend)</b><span class="lg">Jul 2023 – Present</span></div>
+  <div class="rs-row"><i>909 Technologies Pvt. Ltd.</i><i>Gurgaon, India</i></div>
 
-<h2>Education</h2>
-<div class="cv-job"><b>B.Tech · National Institute of Technology Uttarakhand</b><span>2023 · CGPA 8.2</span></div>
-<ul class="pts">
-  <li>Winner, All India Hackathon 2023. 800+ DSA problems solved across LeetCode, Codeforces and CodeChef.</li>
-</ul>
+  <div class="rs-block rs-p">
+  <p class="rs-prod"><b>School facilities planning platform</b> – <i>.NET 10, Blazor Server, SQL Server, Azure</i></p>
+  <ul>
+    <li>Owned a new <b>sustainability reporting module</b> as the <b>sole developer</b>: from a requirements spreadsheet to a working prototype in <b>two weeks</b>.</li>
+    <li>Reduced <b>median load time on five screens by 53%</b> (15.9 s to 7.5 s) and failed loads from 16 to 0, using six new stored procedures verified row for row against the originals.</li>
+    <li>Built a <b>Claude Code plugin</b> that rebuilds screens from their Figma designs in small slices, with an independent test agent gating every commit. <b>Shipped 4 modules</b> through it; <b>teammates now use it</b>.</li>
+    <li>Verified a full <b>.NET Core 3.1 to .NET 10 upgrade</b>: fixed the failures that surfaced and tested every module end to end with <b>recorded regression tests</b> the client can rerun.</li>
+  </ul>
+  </div>
+
+  <div class="rs-block rs-p">
+  <p class="rs-prod"><b>University curriculum management platform</b> – <i>Java, Spring Boot</i></p>
+  <ul>
+    <li>Built a <b>config-driven integration pipeline</b>: a scheduled job pulls records from a client’s API, maps fields using <b>rules stored in the database</b>, validates and loads them, so a mapping change is a data change, not a deploy.</li>
+    <li>Built <b>report delivery to clients’ own servers over SFTP</b>, and a <b>validation gate</b> that catches bad curriculum data before it can be published.</li>
+  </ul>
+  </div>
+
+  <div class="rs-block rs-p">
+  <p class="rs-prod"><b>Clinical compliance placement system</b> – <i>Java, Spring Boot, Hibernate, PostgreSQL</i></p>
+  <ul>
+    <li>Sped up a screen that loaded every record at once: <b>server-side pagination</b> keyed on parent ID, so grouped rows never split across pages, and <b>tabs that load only when opened</b>.</li>
+  </ul>
+  </div>
+
+  <div class="rs-block">
+  <div class="rs-row"><b class="lg">Quality Assurance Engineer</b><span class="lg">Jan 2023 – Jun 2023</span></div>
+  <div class="rs-row"><i>Unicommerce eSolutions Pvt. Ltd.</i><i>Gurgaon, India</i></div>
+  <ul>
+    <li>Tested APIs and integrations across <b>50+ services</b> with Postman and SOAP.</li>
+    <li>Automated API checks and test data in <b>Python</b>, used the scripts to <b>measure latency and find bottlenecks</b>, and wrote regression suites in <b>JUnit</b>.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="rs-block">
+  <div class="rs-row"><b class="lg">Performance Testing Platform</b><i>Playwright, OpenTelemetry, Grafana, Application Insights</i></div>
+  <ul>
+    <li>Built a platform where <b>Playwright drives real user journeys</b> and records browser timings, <b>OpenTelemetry</b> sends traces, logs and metrics to Grafana, and each app plugs in with its own YAML config, no new code.</li>
+    <li>Every run carries a run ID and trace context, so a slow journey <b>drills down to the request span and the SQL span</b> behind it. Latency is reported as <b>P95/P99</b>, not averages.</li>
+  </ul>
+  </div>
+
+  <div class="rs-block">
+  <div class="rs-row"><b class="lg">E-commerce Microservices</b><i>Java, Spring Boot, PostgreSQL, Redis, AWS</i></div>
+  <ul>
+    <li>Built <b>two independent services</b>, a User service (login, <b>JWT-based authorization</b>) and a Product service (catalog), each with its own REST API, deployed on <b>AWS Elastic Beanstalk</b> and <b>AWS RDS</b>.</li>
+    <li>Added a <b>Redis cache</b> in front of a Product API that hit the database on every call; response time came down from <b><span class="rs-sim">~</span>300–400 ms to <span class="rs-sim">~</span>40–50 ms</b> on repeated calls.</li>
+  </ul>
+  </div>
+
+  <div class="rs-block">
+  <div class="rs-row"><b class="lg">Auth Service</b><i>Python, FastAPI, async SQLAlchemy, PostgreSQL</i></div>
+  <ul>
+    <li>Built a user registration API for the problems of a real sign-up flow: password hashing (<b>Argon2id</b>) runs <b>off the event loop</b>, a <b>unique constraint</b> stops concurrent sign-ups from creating duplicate accounts, and the response never reveals whether an email exists.</li>
+  </ul>
+  </div>
+</section>
+
+<section class="rs-edu">
+  <h2>Education</h2>
+  <div class="rs-row"><b class="lg">National Institute of Technology Uttarakhand</b><span class="lg">2023</span></div>
+  <div class="rs-row"><i>Bachelor of Technology</i><i>CGPA: 8.2</i></div>
+</section>
+
+<section>
+  <h2>Achievements</h2>
+  <ul class="rs-ach">
+    <li><b>Winner, All India Hackathon 2023</b> – built an IPR platform prototype.</li>
+    <li>Solved <b>800+ DSA problems</b> across LeetCode, CodeChef, Codeforces, HackerRank, and GeeksforGeeks.</li>
+  </ul>
+</section>
 </article>
 </main>
 
 <footer class="site-foot narrow">
   <span>Harsh Singh Chauhan</span>
   <ul class="links">
-    <li><a href="https://github.com/hchauhandev" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
-    <li><a href="https://www.linkedin.com/in/harshschauhan/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
-    <li><a href="https://leetcode.com/u/Harsh-541/" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 17l-3.5 3.5a3.5 3.5 0 0 1-5 0L4 17a3.5 3.5 0 0 1 0-5l7-7M9 14h11M14 2L8.5 7.5"/></svg></a></li>
+    <li><a href="https://github.com/hchauhandev" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/harshschauhan/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+    <li><a href="https://leetcode.com/u/Harsh-541/" aria-label="LeetCode" title="LeetCode" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 17l-3.5 3.5a3.5 3.5 0 0 1-5 0L4 17a3.5 3.5 0 0 1 0-5l7-7M9 14h11M14 2L8.5 7.5"/></svg></a></li>
     <li><a href="mailto:harshchauhan.go@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></a></li>
   </ul>
   <span id="self-perf"></span>

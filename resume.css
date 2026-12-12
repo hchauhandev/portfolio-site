@@ -1,0 +1,94 @@
+/* Resume sheet.
+   The resume keeps the look of a typeset LaTeX document, on screen and in print.
+   Every length is in em of the sheet's font size, so the screen sheet and the printed A4 page
+   wrap the text at the same words. In print 1em is the 9.9626pt body size of the original. */
+
+@font-face{font-family:"LM Roman";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/latex.css@1.13.0/fonts/LM-regular.woff2) format("woff2")}
+@font-face{font-family:"LM Roman";font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/latex.css@1.13.0/fonts/LM-italic.woff2) format("woff2")}
+@font-face{font-family:"LM Roman";font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/latex.css@1.13.0/fonts/LM-bold.woff2) format("woff2")}
+@font-face{font-family:"LM Roman";font-weight:700;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/latex.css@1.13.0/fonts/LM-bold-italic.woff2) format("woff2")}
+/* Only the section headings use this one: it carries the true small capitals. */
+@font-face{font-family:"CMU Serif SC";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-500-roman.woff2) format("woff2")}
+
+.resume{padding:104px 20px 64px}
+.rs-bar{width:59.751em;max-width:100%;font-size:15px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.rs-bar .back,.rs-bar .btn{font-size:.8rem}
+.rs-bar .btn{padding:8px 16px}
+
+/* The sheet is paper: white with black ink in both themes. */
+.sheet{box-sizing:border-box;width:59.751em;max-width:100%;margin:0 auto;padding:3.613em;font:400 15px/1.2 "LM Roman","Latin Modern Roman","CMU Serif","Computer Modern",Georgia,"Times New Roman",serif;color:#000;background:#fff;border:1px solid var(--line);box-shadow:0 24px 48px -32px rgba(var(--shade),.35);-webkit-font-smoothing:auto;font-kerning:normal;font-variant-ligatures:common-ligatures;hyphens:manual;overflow-wrap:break-word}
+.sheet *{box-sizing:border-box}
+/* the site colours bold text with a theme token; on paper everything is the ink colour */
+.sheet b,.sheet i,.sheet p,.sheet li,.sheet span,.sheet div{color:inherit}
+.sheet b{font-weight:700}
+.sheet a{color:#1a3c6e;font-weight:400;text-decoration:none}
+.sheet a:hover{text-decoration:underline}
+
+.sheet h1{font-family:inherit;font-weight:700;font-size:1.728em;line-height:1;text-transform:uppercase;letter-spacing:-.018em;color:#000;margin:-.185em 0 0}
+.rs-contact{display:grid;grid-template-columns:auto auto;justify-content:space-between;line-height:1.36em;margin-top:.32em;color:#1a3c6e}
+.rs-contact>:nth-child(even){text-align:right}
+.rs-contact .who{color:#000}
+/* the original sets a slightly wider space after a label colon */
+.rs-contact a{word-spacing:.11em}
+.rs-skills b{margin-right:.11em}
+
+.sheet h2{font-family:"CMU Serif SC","LM Roman",Georgia,serif;font-weight:400;font-size:1.2em;line-height:1.2;font-variant-caps:small-caps;letter-spacing:0;color:#000;margin:1.15em 0 0;padding:0;border:0}
+/* The rule under a heading is a hairline in print. A border would be rounded up to a full pixel. */
+.sheet h2::after{content:"";display:block;height:1px;margin-top:.05em;background:#000}
+.rs-head+section h2{margin-top:.38em}
+.sheet section>h2+*{margin-top:.17em}
+/* the "about" sign: the plain tilde, set lighter and lower, as the original has it */
+.rs-sim{font-weight:400;font-size:1.45em;line-height:0;position:relative;top:.08em;margin-right:.04em}
+.sheet p{margin:0}
+.rs-ind{padding-left:1.084em}
+.rs-skills p{padding-left:1.084em}
+
+/* a role, a project or a school: bold name on the left, date or stack on the right */
+.rs-row{display:flex;justify-content:space-between;align-items:baseline;gap:0 1.5em;padding:0 .49em 0 1.084em;line-height:1.36em}
+.rs-row .lg{font-size:1.095em}
+.rs-row>:last-child{text-align:right}
+.rs-row+.rs-row{margin-top:.085em}
+.sheet section>h2+.rs-row,.sheet section>h2+.rs-block{margin-top:.27em}
+.rs-prod{padding-left:1.084em}
+/* a heading stays on the same page as its bullets */
+.rs-block{break-inside:avoid}
+.rs-row+.rs-block{margin-top:.35em}
+.rs-block+.rs-block{margin-top:1.06em}
+.rs-block+.rs-block.rs-p{margin-top:1.22em}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{position:relative;padding-left:2.389em;margin-top:.3em;break-inside:avoid}
+/* the bullet glyph is enlarged to the size of the original dot */
+.sheet li::before{content:"\2022";position:absolute;left:.70em;top:-.04em;font-size:1.439em;line-height:.834}
+.rs-prod+ul>li:first-child{margin-top:.28em}
+.rs-row+ul>li:first-child{margin-top:.09em}
+.rs-row+.rs-row+ul>li:first-child{margin-top:-.09em}
+.sheet section>.rs-block:last-child{margin-bottom:.15em}
+.rs-ach{margin-top:.06em!important}
+.rs-ach li{padding-left:1.305em;margin-top:.67em}
+.rs-ach li::before{left:-.059em}
+.rs-ach li:first-child{margin-top:0}
+.rs-edu+section h2{margin-top:.47em}
+.sheet h2,.rs-row,.rs-prod{break-after:avoid}
+
+@media(max-width:960px){
+  .resume{padding:92px 12px 48px}
+  .sheet{width:100%;padding:2em 1.4em;font-size:14px}
+  .rs-bar{width:100%}
+}
+@media(max-width:600px){
+  .rs-contact{grid-template-columns:1fr}
+  .rs-contact>:nth-child(even){text-align:left}
+  .rs-row{flex-wrap:wrap}
+}
+
+/* Print is the downloadable resume: A4, half-inch margins, page number in the foot. */
+@page{size:A4;margin:36pt;
+  @bottom-center{content:counter(page);font:400 9.9626pt "LM Roman",Georgia,serif;color:#000;vertical-align:top;padding-top:6pt}}
+@media print{
+  html,body{background:#fff!important}
+  .resume{padding:0}
+  .rs-bar{display:none!important}
+  .sheet{width:auto;max-width:none;margin:0;padding:0;border:0;box-shadow:none;font-size:9.9626pt}
+  .sheet a{text-decoration:none!important}
+  .sheet h2::after{transform:scaleY(.53)}
+}

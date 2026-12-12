@@ -86,10 +86,23 @@ The label is the section's `h2`, with a mono number above it, and it stays in vi
 Sections are separated by a rule and 76px of space.
 
 **Article page** (`article.doc`): 820px wide, single column.
-Used by every case study and the resume.
+Used by every case study.
 Sections are separated by a rule, and each one opens with `.sh`: a mono eyebrow and a serif heading.
 
-Both page types share the same navigation pill, the same footer and the same script.
+**Resume page** (`main.resume` with `article.sheet`): a sheet of paper inside the site frame.
+It keeps the look of a typeset LaTeX resume and does not use the site tokens: white paper, black ink, dark blue contact links, in both themes.
+Its rules live in `resume.css`, which only `resume.html` loads.
+
+- Fonts: Latin Modern Roman for the text and CMU Serif for the small-capital section headings, both loaded from jsDelivr with pinned versions.
+- Every length is in `em` of the sheet font size. On screen `1em` is 15px, in print it is 9.9626pt, so the screen sheet and the A4 page break lines at the same words.
+- Order: name, contact rows, Summary, Technical Skills, Experience, Projects, Education, Achievements.
+- A role, project or school is an `.rs-row`: bold name on the left, date or stack in italics on the right.
+- A heading and its bullets sit in an `.rs-block`, which is never split across two pages.
+- Print is A4 with 36pt margins and the page number in the foot.
+- `Harsh_Singh_Chauhan_Resume.pdf` is the download. It is printed from `resume.html`, never edited by hand. Print it again after every change to the resume:
+  `chrome --headless=new --no-pdf-header-footer --virtual-time-budget=9000 --print-to-pdf=Harsh_Singh_Chauhan_Resume.pdf http://localhost:4173/resume.html`
+
+All page types share the same navigation pill, the same footer and the same script.
 
 ## Navigation
 
@@ -165,7 +178,8 @@ Images live in `img/<page>/`.
 - 900px: home sections collapse to one column, labels stop sticking, the menu becomes a button, the stepper becomes a vertical list.
 - 640px: two-column grids become one, label and value pairs stack, tables and diagrams scroll sideways inside their own box.
 - The page itself must never scroll sideways.
-- Print hides the navigation, footer and buttons. The resume page is the PDF resume, so check it in print preview after any change to it.
+- Print hides the navigation, footer and buttons.
+- The resume prints as two A4 pages that match the PDF download. After any change to it, print the PDF again and compare.
 
 ## Writing rules that affect layout
 
