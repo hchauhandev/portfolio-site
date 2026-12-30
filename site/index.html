@@ -233,10 +233,39 @@
 <section id="projects">
   <h2 class="label"><span class="no">05</span>Projects</h2>
   <div>
-    <p class="intro">A personal project, built outside client work.</p>
+    <p class="intro">Personal projects, built outside client work.</p>
     <ol class="cases">
       <li><div class="row">
         <span class="n">01</span>
+        <div>
+          <span class="cat">Java</span>
+          <h3>Evolution: a goal-planning platform</h3>
+          <p class="what">My own product, in development · turns a long-term goal into daily work and a visible journey</p>
+          <dl class="rows">
+            <dt>Problem</dt><dd>A long plan has to survive missed days: unfinished work should move forward, and progress should follow the work done, not the calendar.</dd>
+            <dt>Live</dt><dd>A Spring Boot API with Google OAuth2 sign-in, per-user data isolation, and sessions kept in PostgreSQL so a restart signs nobody out. Every merge has to pass integration tests on a real PostgreSQL and a set of architecture rules.</dd>
+            <dt>In progress</dt><dd>The language model layer, behind one provider-independent interface: timeouts, a bounded retry, a rolling 24-hour call limit and a usage record for every call. With AI off, the rest of the app keeps working.</dd>
+            <dt>Scoped next</dt><dd>An AI plan builder whose output is validated and repaired by code, a scheduling engine in plain Java for up to three parallel tracks, plan changes that can be undone, and an MCP server for users' own AI tools.</dd>
+          </dl>
+          <div class="foot"><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>OAuth2</li><li>PostgreSQL</li><li>Docker</li><li>LLM integration</li><li>Groq API</li><li>Structured outputs</li></ul><span><a class="go" href="https://github.com/hchauhandev/evolution" target="_blank" rel="noopener">GitHub</a></span></div>
+        </div>
+      </div></li>
+      <li><div class="row">
+        <span class="n">02</span>
+        <div>
+          <span class="cat">TypeScript</span>
+          <h3>Performance testing platform</h3>
+          <p class="what">Real-browser timing for any web application, traced down to the SQL query</p>
+          <dl class="rows">
+            <dt>Problem</dt><dd>Load testing tools time the server's reply, not the wait a person feels.</dd>
+            <dt>What I built</dt><dd>A Playwright runner that times each screen until it is usable, with OpenTelemetry traces and ready-made Grafana dashboards. A new application joins with one configuration file and a short script per screen.</dd>
+            <dt>Result</dt><dd class="res">A slow screen leads straight to the request and the query behind it, and every session is kept, so a later run can be compared with it.</dd>
+          </dl>
+          <div class="foot"><ul class="tags"><li>TypeScript</li><li>Playwright</li><li>OpenTelemetry</li><li>Grafana</li><li>Docker</li></ul><span><a class="go" href="case-studies/perf-platform.html">Case study</a> <a class="go" href="https://github.com/hchauhandev/perf-testing-platform" target="_blank" rel="noopener">GitHub</a></span></div>
+        </div>
+      </div></li>
+      <li><div class="row">
+        <span class="n">03</span>
         <div>
           <span class="cat">Java</span>
           <h3>E-commerce services</h3>
@@ -258,12 +287,12 @@
   <div>
     <p class="intro">Technologies used on the work above.</p>
     <dl class="skills">
-      <div><dt>Backend</dt><dd>Java, Spring Boot, Hibernate, C#&nbsp;/&nbsp;.NET&nbsp;10, ASP.NET Core, EF Core, Python, FastAPI</dd></div>
-      <div><dt>Data</dt><dd>PostgreSQL, SQL Server, Azure SQL, stored procedures, Redis</dd></div>
+      <div><dt>Backend</dt><dd>Java, Spring Boot, REST APIs, Hibernate, C#&nbsp;/&nbsp;.NET&nbsp;10, ASP.NET Core, EF Core, Python, FastAPI</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL, SQL Server, Azure SQL, Flyway, Redis</dd></div>
       <div><dt>Frontend</dt><dd>Blazor Server, Razor Pages, React, TypeScript</dd></div>
       <div><dt>Observability and testing</dt><dd>OpenTelemetry, Grafana, Playwright, JUnit, Postman</dd></div>
-      <div><dt>AI tooling</dt><dd>Claude, Codex, agent workflows and plugins, Figma-to-code</dd></div>
-      <div><dt>Cloud</dt><dd>Azure, AWS Elastic Beanstalk, AWS RDS, Docker</dd></div>
+      <div><dt>AI engineering</dt><dd>LLM API integration, structured outputs, Claude Code (plugins, skills, subagents, MCP), Figma-to-code</dd></div>
+      <div><dt>Cloud and CI/CD</dt><dd>Azure, AWS Elastic Beanstalk, AWS RDS, Docker, GitHub Actions</dd></div>
     </dl>
     <div class="edu">
       <div class="logo"><img src="assets/img/logos/nit.png" alt="NIT Uttarakhand logo"></div>
